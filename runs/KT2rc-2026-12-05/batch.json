@@ -1,0 +1,25 @@
+{
+ "command": [
+  "tools/run_batch.py",
+  "-P",
+  "8",
+  "--binary",
+  "drasim/drasim-v1.38.0-rc.0",
+  "--expect-sha256",
+  "b84638f3d8d6e760805b76eadc49f334b486908691942ab7e1a95beb2c338c5c",
+  "--k8s",
+  ".build/k8s-v1.38.0-rc.0",
+  "--go",
+  ".build/go1.27.4/bin/go",
+  "KT2rc-2026-12-05",
+  "jobs/KT2rc.txt"
+ ],
+ "started": "2026-12-05T19:13:05+06:00",
+ "ended": "2026-12-05T19:31:25+06:00",
+ "jobs": 1490,
+ "run": 1490,
+ "valid": 1490,
+ "invalid_first_attempt": [],
+ "not_run": [],
+ "stopped_early": false
+}

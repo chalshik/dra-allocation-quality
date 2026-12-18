@@ -1,0 +1,7 @@
+binary_sha256 8ecbcad6da872236019e05aab0bc1430485a6bf0ce8e15e1da206b4e8b8ef689
+go_version drasim/drasim-v1.37.4: go1.26.6
+k8s_commit f1f5c455cad34a306c94bf844cc68f5feb1ee861
+repo_commit fa8a19a21018913456342b998718884a7ecd87e5
+drasim_src_tree 9eb563d3e604ccde10eba09ad68b8a774131140e
+clean_tree true
+jobs_sha256 32365d6eb5965e0cfb0c77b14ff2f769c912d1c9fb4a212098150c6b35fcee57

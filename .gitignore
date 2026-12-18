@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+.venv/
+# trace files are downloaded by tools/fetch_trace.py, not redistributed
+trace/*.csv
+# build output: toolchains and the Kubernetes checkout, simulator and replay binaries, figures
+.build/
+drasim/drasim
+drasim/drasim-*
+drasim/real/*.test
+analysis/figures/

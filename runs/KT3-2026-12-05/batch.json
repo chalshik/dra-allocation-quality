@@ -1,0 +1,19 @@
+{
+ "command": [
+  "tools/run_batch.py",
+  "KT3-2026-12-05",
+  "jobs/KT3.txt",
+  "-P",
+  "8",
+  "--expect-sha256",
+  "e91458bb59cdcd777fbd3697be6364446409c596f2736b9492d004917e8ffac3"
+ ],
+ "started": "2026-12-05T14:40:55+06:00",
+ "ended": "2026-12-05T14:41:06+06:00",
+ "jobs": 210,
+ "run": 210,
+ "valid": 210,
+ "invalid_first_attempt": [],
+ "not_run": [],
+ "stopped_early": false
+}

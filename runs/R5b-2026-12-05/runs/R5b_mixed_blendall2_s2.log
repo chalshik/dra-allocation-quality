@@ -1,0 +1,185 @@
+# env DRA_CURVE=/Users/chalshik/Projects/DRA-research/runs/R5b-2026-12-05/curves/R5b_mixed_blendall2_s2.csv DRA_POLICY=blendall DRA_ROOT=/Users/chalshik/Projects/DRA-research DRA_SCEN=shared DRA_SEED=2 DRA_W=2
+mode,scenario,pods,node,w,seed,gpuonly,nodes,tasks,placed,failed,arrived_milli,alloc_milli,cap_milli,unalloc_pct,idle_gpus,gpu_idle_nodes,gpunode_cpu_alloc_pct,mirror_infeasible,mirror_feasible_but_unsched,setup_s,run_s,ms_per_pod,pct_to_score,slice_pools,slice_devices,cache_pools,cache_devices,score_checked,score_mismatch,batch_hint_used,batch_hint_not_used,batch_no_hint
+real,shared,default,blendall,2,2,false,1213,8216,7839,377,6212530,5860050,6212000,5.6656,34,0,76.70,0,0,3.0,143.1,17.42,0,1213,6212,1213,6212,7839,640,0,0,8216
+PASS
+
+--- stderr ---
+I1205 21:27:21.257053   37406 serving.go:405] Generated self-signed cert (/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/apiserver.crt, /var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/apiserver.key)
+I1205 21:27:21.257064   37406 options.go:261] external host was not specified, using 127.0.0.1
+W1205 21:27:21.257069   37406 authentication.go:841] AnonymousAuth is not allowed with the AlwaysAllow authorizer. Resetting AnonymousAuth to false. You should use a different authorizer
+E1205 21:27:21.315900   37406 options.go:205] The manifest file is empty, ignoring.
+I1205 21:27:21.317616   37406 shared_informer.go:524] "Waiting for caches to sync"
+I1205 21:27:21.318735   37406 shared_informer.go:524] "Waiting for caches to sync"
+I1205 21:27:21.319773   37406 plugins.go:157] Loaded 11 mutating admission controller(s) successfully in the following order: NamespaceLifecycle,LimitRanger,DefaultTolerationSeconds,DefaultStorageClass,StorageObjectInUseProtection,PodGroupProtection,RuntimeClass,DefaultIngressClass,PodTopologyLabels,MutatingAdmissionPolicy,MutatingAdmissionWebhook.
+I1205 21:27:21.319778   37406 plugins.go:160] Loaded 13 validating admission controller(s) successfully in the following order: LimitRanger,PodSecurity,PersistentVolumeClaimResize,RuntimeClass,CertificateApproval,CertificateSigning,ClusterTrustBundleAttest,CertificateSubjectRestriction,NodeDeclaredFeatureValidator,PodResizeValidator,ValidatingAdmissionPolicy,ValidatingAdmissionWebhook,ResourceQuota.
+I1205 21:27:21.319853   37406 instance.go:244] Using reconciler: none
+E1205 21:27:21.320606   37406 processstarttime.go:40] Could not get process start time, could not read "/proc": stat /proc: no such file or directory
+I1205 21:27:21.322084   37406 handler.go:309] Adding GroupVersion apiextensions.k8s.io v1 to ResourceManager
+W1205 21:27:21.322089   37406 genericapiserver.go:798] Skipping API apiextensions.k8s.io/v1beta1 because it has no resources.
+I1205 21:27:21.323823   37406 cidrallocator.go:198] starting ServiceCIDR Allocator Controller
+I1205 21:27:21.335384   37406 handler.go:309] Adding GroupVersion  v1 to ResourceManager
+I1205 21:27:21.335643   37406 apis.go:112] API group "internal.apiserver.k8s.io" is not enabled, skipping.
+I1205 21:27:21.340428   37406 apis.go:112] API group "lifecycle.k8s.io" is not enabled, skipping.
+I1205 21:27:21.359197   37406 handler.go:309] Adding GroupVersion authentication.k8s.io v1 to ResourceManager
+W1205 21:27:21.359204   37406 genericapiserver.go:798] Skipping API authentication.k8s.io/v1beta1 because it has no resources.
+W1205 21:27:21.359206   37406 genericapiserver.go:798] Skipping API authentication.k8s.io/v1alpha1 because it has no resources.
+I1205 21:27:21.359391   37406 handler.go:309] Adding GroupVersion authorization.k8s.io v1 to ResourceManager
+W1205 21:27:21.359394   37406 genericapiserver.go:798] Skipping API authorization.k8s.io/v1beta1 because it has no resources.
+I1205 21:27:21.359768   37406 handler.go:309] Adding GroupVersion autoscaling v2 to ResourceManager
+I1205 21:27:21.360078   37406 handler.go:309] Adding GroupVersion autoscaling v1 to ResourceManager
+I1205 21:27:21.360763   37406 handler.go:309] Adding GroupVersion batch v1 to ResourceManager
+W1205 21:27:21.360768   37406 genericapiserver.go:798] Skipping API batch/v1beta1 because it has no resources.
+I1205 21:27:21.361815   37406 handler.go:309] Adding GroupVersion certificates.k8s.io v1 to ResourceManager
+W1205 21:27:21.361819   37406 genericapiserver.go:798] Skipping API certificates.k8s.io/v1beta1 because it has no resources.
+W1205 21:27:21.361821   37406 genericapiserver.go:798] Skipping API certificates.k8s.io/v1alpha1 because it has no resources.
+I1205 21:27:21.361975   37406 handler.go:309] Adding GroupVersion coordination.k8s.io v1 to ResourceManager
+W1205 21:27:21.361977   37406 genericapiserver.go:798] Skipping API coordination.k8s.io/v1beta1 because it has no resources.
+W1205 21:27:21.361979   37406 genericapiserver.go:798] Skipping API coordination.k8s.io/v1alpha2 because it has no resources.
+I1205 21:27:21.362128   37406 handler.go:309] Adding GroupVersion discovery.k8s.io v1 to ResourceManager
+W1205 21:27:21.362131   37406 genericapiserver.go:798] Skipping API discovery.k8s.io/v1beta1 because it has no resources.
+I1205 21:27:21.362689   37406 handler.go:309] Adding GroupVersion networking.k8s.io v1 to ResourceManager
+W1205 21:27:21.362694   37406 genericapiserver.go:798] Skipping API networking.k8s.io/v1beta1 because it has no resources.
+I1205 21:27:21.362802   37406 handler.go:309] Adding GroupVersion node.k8s.io v1 to ResourceManager
+W1205 21:27:21.362805   37406 genericapiserver.go:798] Skipping API node.k8s.io/v1beta1 because it has no resources.
+W1205 21:27:21.362806   37406 genericapiserver.go:798] Skipping API node.k8s.io/v1alpha1 because it has no resources.
+I1205 21:27:21.363007   37406 handler.go:309] Adding GroupVersion policy v1 to ResourceManager
+W1205 21:27:21.363009   37406 genericapiserver.go:798] Skipping API policy/v1beta1 because it has no resources.
+I1205 21:27:21.363390   37406 handler.go:309] Adding GroupVersion rbac.authorization.k8s.io v1 to ResourceManager
+W1205 21:27:21.363392   37406 genericapiserver.go:798] Skipping API rbac.authorization.k8s.io/v1beta1 because it has no resources.
+W1205 21:27:21.363394   37406 genericapiserver.go:798] Skipping API rbac.authorization.k8s.io/v1alpha1 because it has no resources.
+I1205 21:27:21.363500   37406 handler.go:309] Adding GroupVersion scheduling.k8s.io v1 to ResourceManager
+W1205 21:27:21.363501   37406 genericapiserver.go:798] Skipping API scheduling.k8s.io/v1beta1 because it has no resources.
+W1205 21:27:21.363503   37406 genericapiserver.go:798] Skipping API scheduling.k8s.io/v1alpha3 because it has no resources.
+I1205 21:27:21.364100   37406 handler.go:309] Adding GroupVersion storage.k8s.io v1 to ResourceManager
+W1205 21:27:21.364103   37406 genericapiserver.go:798] Skipping API storage.k8s.io/v1beta1 because it has no resources.
+W1205 21:27:21.364104   37406 genericapiserver.go:798] Skipping API storage.k8s.io/v1alpha1 because it has no resources.
+I1205 21:27:21.364238   37406 handler.go:309] Adding GroupVersion storagemigration.k8s.io v1 to ResourceManager
+W1205 21:27:21.364240   37406 genericapiserver.go:798] Skipping API storagemigration.k8s.io/v1beta1 because it has no resources.
+I1205 21:27:21.364504   37406 handler.go:309] Adding GroupVersion flowcontrol.apiserver.k8s.io v1 to ResourceManager
+W1205 21:27:21.364506   37406 genericapiserver.go:798] Skipping API flowcontrol.apiserver.k8s.io/v1beta3 because it has no resources.
+W1205 21:27:21.364507   37406 genericapiserver.go:798] Skipping API flowcontrol.apiserver.k8s.io/v1beta2 because it has no resources.
+W1205 21:27:21.364508   37406 genericapiserver.go:798] Skipping API flowcontrol.apiserver.k8s.io/v1beta1 because it has no resources.
+I1205 21:27:21.365300   37406 handler.go:309] Adding GroupVersion apps v1 to ResourceManager
+W1205 21:27:21.365304   37406 genericapiserver.go:798] Skipping API apps/v1beta2 because it has no resources.
+W1205 21:27:21.365306   37406 genericapiserver.go:798] Skipping API apps/v1beta1 because it has no resources.
+I1205 21:27:21.365861   37406 handler.go:309] Adding GroupVersion admissionregistration.k8s.io v1 to ResourceManager
+W1205 21:27:21.365863   37406 genericapiserver.go:798] Skipping API admissionregistration.k8s.io/v1beta1 because it has no resources.
+W1205 21:27:21.365864   37406 genericapiserver.go:798] Skipping API admissionregistration.k8s.io/v1alpha1 because it has no resources.
+I1205 21:27:21.366001   37406 handler.go:309] Adding GroupVersion events.k8s.io v1 to ResourceManager
+W1205 21:27:21.366003   37406 genericapiserver.go:798] Skipping API events.k8s.io/v1beta1 because it has no resources.
+I1205 21:27:21.366869   37406 handler.go:309] Adding GroupVersion resource.k8s.io v1 to ResourceManager
+W1205 21:27:21.366875   37406 genericapiserver.go:798] Skipping API resource.k8s.io/v1beta2 because it has no resources.
+W1205 21:27:21.366877   37406 genericapiserver.go:798] Skipping API resource.k8s.io/v1beta1 because it has no resources.
+W1205 21:27:21.366878   37406 genericapiserver.go:798] Skipping API resource.k8s.io/v1alpha3 because it has no resources.
+I1205 21:27:21.368464   37406 handler.go:309] Adding GroupVersion apiregistration.k8s.io v1 to ResourceManager
+W1205 21:27:21.368466   37406 genericapiserver.go:798] Skipping API apiregistration.k8s.io/v1beta1 because it has no resources.
+I1205 21:27:21.479037   37406 dynamic_cafile_content.go:161] "Starting controller" name="request-header::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/proxy-ca.crt"
+I1205 21:27:21.479038   37406 dynamic_cafile_content.go:161] "Starting controller" name="client-ca-bundle::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/client-ca.crt"
+I1205 21:27:21.479244   37406 dynamic_serving_content.go:135] "Starting controller" name="serving-cert::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/apiserver.crt::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/apiserver.key"
+I1205 21:27:21.479541   37406 secure_serving.go:216] Serving securely on 127.0.0.1:57687
+I1205 21:27:21.479555   37406 tlsconfig.go:243] "Starting DynamicServingCertificateController"
+I1205 21:27:21.479573   37406 apf_controller.go:377] Starting API Priority and Fairness config controller
+I1205 21:27:21.479596   37406 apiservice_controller.go:100] Starting APIServiceRegistrationController
+I1205 21:27:21.479599   37406 cache.go:32] Waiting for caches to sync for APIServiceRegistrationController controller
+I1205 21:27:21.479611   37406 remote_available_controller.go:434] Starting RemoteAvailability controller
+I1205 21:27:21.479623   37406 cache.go:32] Waiting for caches to sync for RemoteAvailability controller
+I1205 21:27:21.479590   37406 aggregator.go:185] waiting for initial CRD sync...
+I1205 21:27:21.479642   37406 shared_informer.go:503] "Waiting for caches to sync" controller="mixed-version-proxy"
+I1205 21:27:21.479652   37406 local_discovery.go:29] localDiscoveryCacheInvalidation goroutine started
+I1205 21:27:21.479668   37406 storage_readiness_hook.go:70] Storage is ready for all registered resources
+I1205 21:27:21.479673   37406 controller.go:89] "Starting OpenAPI V3 AggregationController"
+I1205 21:27:21.479726   37406 crdregistration_controller.go:114] Starting crd-autoregister controller
+I1205 21:27:21.479734   37406 shared_informer.go:503] "Waiting for caches to sync" controller="crd-autoregister"
+I1205 21:27:21.479750   37406 local_available_controller.go:156] Starting LocalAvailability controller
+I1205 21:27:21.479753   37406 cache.go:32] Waiting for caches to sync for LocalAvailability controller
+I1205 21:27:21.479771   37406 system_namespaces_controller.go:66] Starting system namespaces controller
+I1205 21:27:21.479780   37406 dynamic_serving_content.go:135] "Starting controller" name="aggregator-proxy-cert::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/misty-crt.crt::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/misty-crt.key"
+I1205 21:27:21.479840   37406 cluster_authentication_trust_controller.go:459] Starting cluster_authentication_trust_controller controller
+I1205 21:27:21.479871   37406 repairip.go:210] Starting ipallocator-repair-controller
+I1205 21:27:21.479877   37406 shared_informer.go:503] "Waiting for caches to sync" controller="ipallocator-repair-controller"
+I1205 21:27:21.479889   37406 controller.go:116] "Deleting old lease on startup" lease="kube-system/apiserver-5k3s3m3ounszkaemsxgyl7c3qm"
+I1205 21:27:21.480000   37406 gv_exclusion_manager.go:340] Starting Peer Discovery Re-filter worker
+I1205 21:27:21.479642   37406 controller.go:87] "Starting OpenAPI AggregationController"
+I1205 21:27:21.480027   37406 dynamic_cafile_content.go:161] "Starting controller" name="client-ca-bundle::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/client-ca.crt"
+I1205 21:27:21.481405   37406 customresource_discovery_controller.go:294] Starting DiscoveryController
+I1205 21:27:21.481413   37406 controller.go:142] Starting OpenAPI controller
+I1205 21:27:21.481422   37406 controller.go:90] Starting OpenAPI V3 controller
+I1205 21:27:21.481427   37406 naming_controller.go:305] Starting NamingConditionController
+I1205 21:27:21.481438   37406 nonstructuralschema_controller.go:202] Starting NonStructuralSchemaConditionController
+I1205 21:27:21.481443   37406 apiapproval_controller.go:196] Starting KubernetesAPIApprovalPolicyConformantConditionController
+I1205 21:27:21.481460   37406 peer_discovery.go:64] Workers: 1
+I1205 21:27:21.481464   37406 peer_discovery.go:66] Starting worker
+I1205 21:27:21.481470   37406 dynamic_cafile_content.go:161] "Starting controller" name="request-header::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/proxy-ca.crt"
+I1205 21:27:21.483496   37406 gv_exclusion_manager.go:199] Starting Active GV Tracker worker
+I1205 21:27:21.517708   37406 shared_informer.go:531] "Caches are synced"
+I1205 21:27:21.517730   37406 policy_source.go:253] refreshing policies
+I1205 21:27:21.519098   37406 shared_informer.go:531] "Caches are synced"
+I1205 21:27:21.519125   37406 policy_source.go:253] refreshing policies
+E1205 21:27:21.542894   37406 controller.go:208] "Failed to ensure lease exists, will retry" err="namespaces \"kube-system\" not found" interval="200ms"
+I1205 21:27:21.580646   37406 shared_informer.go:510] "Caches are synced" controller="mixed-version-proxy"
+I1205 21:27:21.580654   37406 shared_informer.go:503] "Waiting for caches to sync" controller="peer-discovery-cache-sync"
+I1205 21:27:21.580658   37406 shared_informer.go:510] "Caches are synced" controller="peer-discovery-cache-sync"
+I1205 21:27:21.580661   37406 shared_informer.go:503] "Waiting for caches to sync" controller="gv-exclusion-manager"
+I1205 21:27:21.580664   37406 shared_informer.go:510] "Caches are synced" controller="gv-exclusion-manager"
+I1205 21:27:21.580678   37406 cache.go:39] Caches are synced for APIServiceRegistrationController controller
+I1205 21:27:21.580689   37406 apf_controller.go:382] Running API Priority and Fairness config worker
+I1205 21:27:21.580692   37406 apf_controller.go:385] Running API Priority and Fairness periodic rebalancing process
+I1205 21:27:21.580726   37406 handler_discovery.go:450] Starting ResourceDiscoveryManager
+I1205 21:27:21.580738   37406 cache.go:39] Caches are synced for LocalAvailability controller
+I1205 21:27:21.580824   37406 cache.go:39] Caches are synced for RemoteAvailability controller
+I1205 21:27:21.580876   37406 shared_informer.go:510] "Caches are synced" controller="crd-autoregister"
+E1205 21:27:21.580894   37406 controller.go:95] Found stale data, removed previous endpoints on kubernetes service, apiserver didn't exit successfully previously
+I1205 21:27:21.580898   37406 aggregator.go:187] initial CRD sync complete...
+I1205 21:27:21.580909   37406 autoregister_controller.go:144] Starting autoregister controller
+I1205 21:27:21.580912   37406 cache.go:32] Waiting for caches to sync for autoregister controller
+I1205 21:27:21.580916   37406 cache.go:39] Caches are synced for autoregister controller
+I1205 21:27:21.580928   37406 shared_informer.go:510] "Caches are synced" controller="ipallocator-repair-controller"
+I1205 21:27:21.582057   37406 cidrallocator.go:302] created ClusterIP allocator for Service CIDR 10.0.0.0/16
+I1205 21:27:21.583207   37406 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.0.0.0/16
+I1205 21:27:21.747790   37406 controller.go:667] quota admission added evaluator for: leases.coordination.k8s.io
+I1205 21:27:22.480871   37406 storage_scheduling.go:189] created PriorityClass system-node-critical with value 2000001000
+I1205 21:27:22.481551   37406 storage_scheduling.go:189] created PriorityClass system-cluster-critical with value 2000000000
+I1205 21:27:22.481557   37406 storage_scheduling.go:205] all system priority classes are created successfully or already exist.
+I1205 21:27:22.582571   37406 alloc.go:329] "allocated clusterIPs" service="default/kubernetes" clusterIPs={"IPv4":"10.0.0.1"}
+I1205 21:29:51.873697   37406 controller.go:141] "Cleaning up lease on exit" lease="kube-system/apiserver-5k3s3m3ounszkaemsxgyl7c3qm"
+I1205 21:29:51.879433   37406 controller.go:128] Shutting down kubernetes service endpoint reconciler
+I1205 21:29:51.879449   37406 peer_endpoint_lease.go:175] Shutting down peer endpoint lease reconciler
+I1205 21:29:51.881316   37406 storage_flowcontrol.go:165] APF bootstrap ensurer is exiting
+I1205 21:29:51.881339   37406 cluster_authentication_trust_controller.go:482] Shutting down cluster_authentication_trust_controller controller
+I1205 21:29:51.881416   37406 controller.go:170] Shutting down OpenAPI controller
+I1205 21:29:51.881429   37406 customresource_discovery_controller.go:332] Shutting down DiscoveryController
+I1205 21:29:51.881441   37406 apiapproval_controller.go:208] Shutting down KubernetesAPIApprovalPolicyConformantConditionController
+I1205 21:29:51.881452   37406 nonstructuralschema_controller.go:214] Shutting down NonStructuralSchemaConditionController
+I1205 21:29:51.881467   37406 naming_controller.go:316] Shutting down NamingConditionController
+I1205 21:29:51.881476   37406 controller.go:120] Shutting down OpenAPI V3 controller
+I1205 21:29:51.881485   37406 autoregister_controller.go:168] Shutting down autoregister controller
+I1205 21:29:51.881495   37406 crdregistration_controller.go:145] Shutting down crd-autoregister controller
+I1205 21:29:51.881505   37406 remote_available_controller.go:450] Shutting down RemoteAvailability controller
+I1205 21:29:51.881535   37406 local_available_controller.go:172] Shutting down LocalAvailability controller
+I1205 21:29:51.881549   37406 apf_controller.go:389] Shutting down API Priority and Fairness config worker
+I1205 21:29:51.881559   37406 apiservice_controller.go:134] Shutting down APIServiceRegistrationController
+I1205 21:29:51.881569   37406 system_namespaces_controller.go:76] Shutting down system namespaces controller
+I1205 21:29:51.881666   37406 local_discovery.go:44] localDiscoveryCacheInvalidation goroutine received stop signal
+I1205 21:29:51.881673   37406 local_discovery.go:47] localDiscoveryCacheTicker stopped
+I1205 21:29:51.881676   37406 local_discovery.go:49] localDiscoveryCacheInvalidation goroutine exiting
+I1205 21:29:51.881893   37406 gv_exclusion_manager.go:203] Active GV Tracker workers stopped
+I1205 21:29:51.881934   37406 dynamic_cafile_content.go:175] "Shutting down controller" name="request-header::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/proxy-ca.crt"
+I1205 21:29:51.882110   37406 dynamic_cafile_content.go:175] "Shutting down controller" name="client-ca-bundle::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/client-ca.crt"
+I1205 21:29:51.882123   37406 controller.go:93] "Shutting down OpenAPI AggregationController"
+I1205 21:29:51.882130   37406 gv_exclusion_manager.go:344] Peer Discovery Re-filter workers stopped
+I1205 21:29:51.882168   37406 dynamic_serving_content.go:149] "Shutting down controller" name="aggregator-proxy-cert::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/misty-crt.crt::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/misty-crt.key"
+I1205 21:29:51.882184   37406 controller.go:95] "Shutting down OpenAPI V3 AggregationController"
+I1205 21:29:51.882193   37406 object_count_tracker.go:141] "StorageObjectCountTracker pruner is exiting"
+I1205 21:29:51.882202   37406 dynamic_cafile_content.go:175] "Shutting down controller" name="request-header::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/proxy-ca.crt"
+I1205 21:29:51.882237   37406 controller.go:157] Shutting down quota evaluator
+I1205 21:29:51.882241   37406 controller.go:176] quota evaluator worker shutdown
+I1205 21:29:51.882294   37406 repairip.go:246] Shutting down ipallocator-repair-controller
+I1205 21:29:51.882353   37406 dynamic_cafile_content.go:175] "Shutting down controller" name="client-ca-bundle::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/client-ca.crt"
+I1205 21:29:51.882386   37406 secure_serving.go:264] Stopped listening on 127.0.0.1:57687
+I1205 21:29:51.882391   37406 tlsconfig.go:258] "Shutting down DynamicServingCertificateController"
+I1205 21:29:51.882400   37406 dynamic_serving_content.go:149] "Shutting down controller" name="serving-cert::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/apiserver.crt::/var/folders/06/2vx496992yn_fndhyyjpp2080000gn/T/kubernetes-kube-apiserver3921831377/apiserver.key"
+I1205 21:29:51.882498   37406 controller.go:176] quota evaluator worker shutdown
+I1205 21:29:51.882505   37406 controller.go:176] quota evaluator worker shutdown
+I1205 21:29:51.882510   37406 controller.go:176] quota evaluator worker shutdown
+I1205 21:29:51.882513   37406 controller.go:176] quota evaluator worker shutdown
+I1205 21:29:52.955968   37406 cidrallocator.go:211] stopping ServiceCIDR Allocator Controller

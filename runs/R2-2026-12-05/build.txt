@@ -1,0 +1,7 @@
+binary_sha256 085e79a5831b25c610af94ee98155a52d8d834dd0eb25927789d656cdb91bf4f
+go_version /Users/chalshik/Projects/DRA-research/drasim/drasim: go1.26.6
+k8s_commit f81a9c5f95912fd97b7c8aa4966301aeae84a253
+repo_commit 19f483f594da8ff80725755f78e6048955621d75
+drasim_src_tree 06ca5f56fdfeff424c4577960c62dcc7d07d0238
+clean_tree true
+jobs_sha256 10fd8cfa7a70367dfd16830088751a3129b14dfe58ccf4eb36738f3259a571ac

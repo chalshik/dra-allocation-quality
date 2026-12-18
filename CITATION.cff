@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper below."
+title: "A Device Score That Ignores CPU-Only Pods Strands GPUs When the Cluster Fills: artifact"
+authors:
+  - family-names: Kalmamatov
+    given-names: Nurmukhammed
+    affiliation: "Salymbekov University"
+license: Apache-2.0
+repository-code: "https://github.com/chalshik/dra-allocation-quality"
+preferred-citation:
+  type: generic
+  title: "A Device Score That Ignores CPU-Only Pods Strands GPUs When the Cluster Fills: Allocation Quality in Kubernetes Dynamic Resource Allocation"
+  authors:
+    - family-names: Kalmamatov
+      given-names: Nurmukhammed
+    affiliation: "Salymbekov University"
+  year: 2027
+  notes: "Under submission"

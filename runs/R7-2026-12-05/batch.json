@@ -1,0 +1,21 @@
+{
+ "command": [
+  "tools/run_batch.py",
+  "-P",
+  "8",
+  "--binary",
+  "drasim/drasim-r7",
+  "--expect-sha256",
+  "af6fe0fb16e796eed106f26c185b9f36ee305c0c2c57732264763ad4195b025b",
+  "R7-2026-12-05",
+  "jobs/R7.txt"
+ ],
+ "started": "2026-12-05T22:21:28+06:00",
+ "ended": "2026-12-05T22:21:31+06:00",
+ "jobs": 80,
+ "run": 80,
+ "valid": 80,
+ "invalid_first_attempt": [],
+ "not_run": [],
+ "stopped_early": false
+}

@@ -1,0 +1,19 @@
+{
+ "command": [
+  "tools/run_real.py",
+  "-P",
+  "3",
+  "--expect-sha256",
+  "a4716d7be391b240e84731675d52bef5e756ba2b9af88b2e2208e9a679dd2a5b",
+  "R5-2026-12-05",
+  "jobs/R5.txt"
+ ],
+ "started": "2026-12-05T19:36:12+06:00",
+ "ended": "2026-12-05T20:09:56+06:00",
+ "jobs": 40,
+ "run": 40,
+ "valid": 40,
+ "invalid_first_attempt": [],
+ "not_run": [],
+ "stopped_early": false
+}

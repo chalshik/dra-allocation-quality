@@ -1,0 +1,21 @@
+{
+ "command": [
+  "tools/run_real.py",
+  "-P",
+  "3",
+  "--binary",
+  "drasim/real/drareplay-r5b.test",
+  "--expect-sha256",
+  "b78303519cee32ea6bfe96f9036e7858abd585723dcba0975e875c4832648647",
+  "R5b-2026-12-05",
+  "jobs/R5b.txt"
+ ],
+ "started": "2026-12-05T21:27:20+06:00",
+ "ended": "2026-12-05T22:08:41+06:00",
+ "jobs": 48,
+ "run": 48,
+ "valid": 48,
+ "invalid_first_attempt": [],
+ "not_run": [],
+ "stopped_early": false
+}

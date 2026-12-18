@@ -1,0 +1,19 @@
+{
+ "command": [
+  "tools/run_batch.py",
+  "-P",
+  "8",
+  "--expect-sha256",
+  "085e79a5831b25c610af94ee98155a52d8d834dd0eb25927789d656cdb91bf4f",
+  "R2-2026-12-05",
+  "jobs/R2.txt"
+ ],
+ "started": "2026-12-05T18:45:34+06:00",
+ "ended": "2026-12-05T18:52:22+06:00",
+ "jobs": 70,
+ "run": 70,
+ "valid": 70,
+ "invalid_first_attempt": [],
+ "not_run": [],
+ "stopped_early": false
+}

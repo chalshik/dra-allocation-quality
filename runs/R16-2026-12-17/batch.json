@@ -1,0 +1,23 @@
+{
+ "command": [
+  "tools/run_batch.py",
+  "-P",
+  "8",
+  "--binary",
+  "drasim/drasim-v1.37.4",
+  "--expect-sha256",
+  "8ecbcad6da872236019e05aab0bc1430485a6bf0ce8e15e1da206b4e8b8ef689",
+  "--k8s",
+  ".build/k8s-v1.37.4",
+  "R16-2026-12-17",
+  "jobs/R16.txt"
+ ],
+ "started": "2026-12-17T00:16:44+06:00",
+ "ended": "2026-12-17T00:53:19+06:00",
+ "jobs": 1490,
+ "run": 1490,
+ "valid": 1490,
+ "invalid_first_attempt": [],
+ "not_run": [],
+ "stopped_early": false
+}
