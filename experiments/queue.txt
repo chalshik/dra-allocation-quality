@@ -1,0 +1,11 @@
+# seeds: 2-11
+queue/default/load0.75    -mode churn -scenario shared -node default -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.99 -queue -qcheck 20000
+queue/devcount/load0.75   -mode churn -scenario shared -node devcount -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.99 -queue -qcheck 20000
+queue/blend2/load0.75     -mode churn -scenario shared -node blend -w 2 -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.99 -queue -qcheck 20000
+queue/blendall2/load0.75  -mode churn -scenario shared -node blendall -w 2 -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.99 -queue -qcheck 20000
+queue/default/load0.9     -mode churn -scenario shared -node default -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99 -queue -qcheck 20000
+queue/devcount/load0.9    -mode churn -scenario shared -node devcount -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99 -queue -qcheck 20000
+queue/blend2/load0.9      -mode churn -scenario shared -node blend -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99 -queue -qcheck 20000
+queue/blendall2/load0.9   -mode churn -scenario shared -node blendall -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99 -queue -qcheck 20000
+no_queue/default/load0.9  -mode churn -scenario shared -node default -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99
+no_queue/blend2/load0.9   -mode churn -scenario shared -node blend -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99

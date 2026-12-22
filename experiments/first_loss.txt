@@ -1,0 +1,7 @@
+# seeds: 2-11
+# validate seed: 2
+# lost detail: yes
+policies/shared/default          -scenario shared -node default
+policies/shared/random           -scenario shared -node random
+policies/shared/devcount         -scenario shared -node devcount
+weights/reserved/shared/default  -scenario shared -node default -gpuonly

@@ -1,0 +1,27 @@
+# seeds: 2-11
+default/load0.75/cap0.95     -mode churn -scenario shared -node default -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.95
+devcount/load0.75/cap0.95    -mode churn -scenario shared -node devcount -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.95
+blend2/load0.75/cap0.95      -mode churn -scenario shared -node blend -w 2 -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.95
+blendall2/load0.75/cap0.95   -mode churn -scenario shared -node blendall -w 2 -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.95
+default/load0.9/cap0.95      -mode churn -scenario shared -node default -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.95
+devcount/load0.9/cap0.95     -mode churn -scenario shared -node devcount -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.95
+blend2/load0.9/cap0.95       -mode churn -scenario shared -node blend -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.95
+blendall2/load0.9/cap0.95    -mode churn -scenario shared -node blendall -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.95
+default/load0.75/cap0.999    -mode churn -scenario shared -node default -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.999
+devcount/load0.75/cap0.999   -mode churn -scenario shared -node devcount -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.999
+blend2/load0.75/cap0.999     -mode churn -scenario shared -node blend -w 2 -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.999
+blendall2/load0.75/cap0.999  -mode churn -scenario shared -node blendall -w 2 -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.999
+default/load0.9/cap0.999     -mode churn -scenario shared -node default -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.999
+devcount/load0.9/cap0.999    -mode churn -scenario shared -node devcount -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.999
+blend2/load0.9/cap0.999      -mode churn -scenario shared -node blend -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.999
+blendall2/load0.9/cap0.999   -mode churn -scenario shared -node blendall -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.999
+default/load0.75/capnone     -mode churn -scenario shared -node default -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0
+devcount/load0.75/capnone    -mode churn -scenario shared -node devcount -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0
+blend2/load0.75/capnone      -mode churn -scenario shared -node blend -w 2 -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0
+blendall2/load0.75/capnone   -mode churn -scenario shared -node blendall -w 2 -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0
+default/load0.9/capnone      -mode churn -scenario shared -node default -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0
+devcount/load0.9/capnone     -mode churn -scenario shared -node devcount -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0
+blend2/load0.9/capnone       -mode churn -scenario shared -node blend -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0
+blendall2/load0.9/capnone    -mode churn -scenario shared -node blendall -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0
+default/load0.9/cap0.99      -mode churn -scenario shared -node default -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99
+blend2/load0.9/cap0.99       -mode churn -scenario shared -node blend -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99

@@ -1,0 +1,151 @@
+# seeds: 2-11
+# validate seed: 2
+policies/shared/default                       -scenario shared -node default
+policies/shared/random                        -scenario shared -node random
+policies/shared/cpupack                       -scenario shared -node cpupack
+policies/shared/devcount                      -scenario shared -node devcount
+policies/shared/devcap                        -scenario shared -node devcap
+policies/shared/bestfit                       -scenario shared -node bestfit
+policies/shared/fgd                           -scenario shared -node fgd -dev fgd
+policies/shared/default-bf                    -scenario shared -node default -dev bf
+policies/shared/devcount-bf                   -scenario shared -node devcount -dev bf
+policies/mig/default                          -scenario mig -node default
+policies/mig/random                           -scenario mig -node random
+policies/mig/cpupack                          -scenario mig -node cpupack
+policies/mig/devcount                         -scenario mig -node devcount
+policies/mig/devcap                           -scenario mig -node devcap
+policies/mig/bestfit                          -scenario mig -node bestfit
+policies/mig/fgd                              -scenario mig -node fgd -dev fgd
+policies/mig/default-pref                     -scenario mig -node default -dev pref
+policies/mig/default-bf                       -scenario mig -node default -dev bf
+policies/mig/devcount-pref                    -scenario mig -node devcount -dev pref
+policies/mig/devcount-bf                      -scenario mig -node devcount -dev bf
+policies/mig/devcap-pref                      -scenario mig -node devcap -dev pref
+policies/whole/default                        -scenario whole -node default
+policies/whole/random                         -scenario whole -node random
+policies/whole/cpupack                        -scenario whole -node cpupack
+policies/whole/devcount                       -scenario whole -node devcount
+policies/whole/bestfit                        -scenario whole -node bestfit
+policies/whole/fgd                            -scenario whole -node fgd -dev fgd
+every_node/shared/default                     -scenario shared -node default -pct 100
+every_node/shared/devcount                    -scenario shared -node devcount -pct 100
+every_node/shared/devcap                      -scenario shared -node devcap -pct 100
+every_node/shared/fgd                         -scenario shared -node fgd -dev fgd -pct 100
+every_node/mig/default                        -scenario mig -node default -pct 100
+every_node/mig/devcount                       -scenario mig -node devcount -pct 100
+every_node/mig/devcap                         -scenario mig -node devcap -pct 100
+every_node/mig/fgd                            -scenario mig -node fgd -dev fgd -pct 100
+pod_lists/gpushare20/default                  -scenario shared -node default -pods data/trace/openb_pod_list_gpushare20.csv
+pod_lists/gpushare20/devcount                 -scenario shared -node devcount -pods data/trace/openb_pod_list_gpushare20.csv
+pod_lists/gpushare20/devcap                   -scenario shared -node devcap -pods data/trace/openb_pod_list_gpushare20.csv
+pod_lists/gpushare20/fgd                      -scenario shared -node fgd -dev fgd -pods data/trace/openb_pod_list_gpushare20.csv
+pod_lists/gpushare40/default                  -scenario shared -node default -pods data/trace/openb_pod_list_gpushare40.csv
+pod_lists/gpushare40/devcount                 -scenario shared -node devcount -pods data/trace/openb_pod_list_gpushare40.csv
+pod_lists/gpushare40/devcap                   -scenario shared -node devcap -pods data/trace/openb_pod_list_gpushare40.csv
+pod_lists/gpushare40/fgd                      -scenario shared -node fgd -dev fgd -pods data/trace/openb_pod_list_gpushare40.csv
+pod_lists/gpushare60/default                  -scenario shared -node default -pods data/trace/openb_pod_list_gpushare60.csv
+pod_lists/gpushare60/devcount                 -scenario shared -node devcount -pods data/trace/openb_pod_list_gpushare60.csv
+pod_lists/gpushare60/devcap                   -scenario shared -node devcap -pods data/trace/openb_pod_list_gpushare60.csv
+pod_lists/gpushare60/fgd                      -scenario shared -node fgd -dev fgd -pods data/trace/openb_pod_list_gpushare60.csv
+pod_lists/gpushare80/default                  -scenario shared -node default -pods data/trace/openb_pod_list_gpushare80.csv
+pod_lists/gpushare80/devcount                 -scenario shared -node devcount -pods data/trace/openb_pod_list_gpushare80.csv
+pod_lists/gpushare80/devcap                   -scenario shared -node devcap -pods data/trace/openb_pod_list_gpushare80.csv
+pod_lists/gpushare80/fgd                      -scenario shared -node fgd -dev fgd -pods data/trace/openb_pod_list_gpushare80.csv
+pod_lists/gpushare100/default                 -scenario shared -node default -pods data/trace/openb_pod_list_gpushare100.csv
+pod_lists/gpushare100/devcount                -scenario shared -node devcount -pods data/trace/openb_pod_list_gpushare100.csv
+pod_lists/gpushare100/devcap                  -scenario shared -node devcap -pods data/trace/openb_pod_list_gpushare100.csv
+pod_lists/gpushare100/fgd                     -scenario shared -node fgd -dev fgd -pods data/trace/openb_pod_list_gpushare100.csv
+pod_lists/multigpu20/default                  -scenario shared -node default -pods data/trace/openb_pod_list_multigpu20.csv
+pod_lists/multigpu20/devcount                 -scenario shared -node devcount -pods data/trace/openb_pod_list_multigpu20.csv
+pod_lists/multigpu20/devcap                   -scenario shared -node devcap -pods data/trace/openb_pod_list_multigpu20.csv
+pod_lists/multigpu20/fgd                      -scenario shared -node fgd -dev fgd -pods data/trace/openb_pod_list_multigpu20.csv
+pod_lists/multigpu30/default                  -scenario shared -node default -pods data/trace/openb_pod_list_multigpu30.csv
+pod_lists/multigpu30/devcount                 -scenario shared -node devcount -pods data/trace/openb_pod_list_multigpu30.csv
+pod_lists/multigpu30/devcap                   -scenario shared -node devcap -pods data/trace/openb_pod_list_multigpu30.csv
+pod_lists/multigpu30/fgd                      -scenario shared -node fgd -dev fgd -pods data/trace/openb_pod_list_multigpu30.csv
+pod_lists/multigpu40/default                  -scenario shared -node default -pods data/trace/openb_pod_list_multigpu40.csv
+pod_lists/multigpu40/devcount                 -scenario shared -node devcount -pods data/trace/openb_pod_list_multigpu40.csv
+pod_lists/multigpu40/devcap                   -scenario shared -node devcap -pods data/trace/openb_pod_list_multigpu40.csv
+pod_lists/multigpu40/fgd                      -scenario shared -node fgd -dev fgd -pods data/trace/openb_pod_list_multigpu40.csv
+pod_lists/multigpu50/default                  -scenario shared -node default -pods data/trace/openb_pod_list_multigpu50.csv
+pod_lists/multigpu50/devcount                 -scenario shared -node devcount -pods data/trace/openb_pod_list_multigpu50.csv
+pod_lists/multigpu50/devcap                   -scenario shared -node devcap -pods data/trace/openb_pod_list_multigpu50.csv
+pod_lists/multigpu50/fgd                      -scenario shared -node fgd -dev fgd -pods data/trace/openb_pod_list_multigpu50.csv
+pod_lists/gpuspec33/default                   -scenario shared -node default -pods data/trace/openb_pod_list_gpuspec33.csv
+pod_lists/gpuspec33/devcount                  -scenario shared -node devcount -pods data/trace/openb_pod_list_gpuspec33.csv
+pod_lists/gpuspec33/devcap                    -scenario shared -node devcap -pods data/trace/openb_pod_list_gpuspec33.csv
+pod_lists/gpuspec33/fgd                       -scenario shared -node fgd -dev fgd -pods data/trace/openb_pod_list_gpuspec33.csv
+weights/mixed/shared/default                  -scenario shared -node default
+weights/mixed/shared/devcount                 -scenario shared -node devcount
+weights/mixed/shared/devcap                   -scenario shared -node devcap
+weights/mixed/shared/cpupack                  -scenario shared -node cpupack
+weights/mixed/shared/fgd                      -scenario shared -node fgd -dev fgd
+weights/mixed/shared/blend1                   -scenario shared -node blend
+weights/mixed/shared/blend2                   -scenario shared -node blend -w 2
+weights/mixed/shared/blend10                  -scenario shared -node blend -w 10
+weights/mixed/shared/blendall2                -scenario shared -node blendall -w 2
+weights/mixed/shared/blendall10               -scenario shared -node blendall -w 10
+weights/mixed/shared/fitmost3                 -scenario shared -node fitmost -w 3
+weights/mixed/shared/fitmost10                -scenario shared -node fitmost -w 10
+weights/reserved/shared/default               -scenario shared -node default -gpuonly
+weights/reserved/shared/random                -scenario shared -node random -gpuonly
+weights/reserved/shared/cpupack               -scenario shared -node cpupack -gpuonly
+weights/reserved/shared/devcount              -scenario shared -node devcount -gpuonly
+weights/reserved/shared/devcap                -scenario shared -node devcap -gpuonly
+weights/reserved/shared/bestfit               -scenario shared -node bestfit -gpuonly
+weights/reserved/shared/fgd                   -scenario shared -node fgd -dev fgd -gpuonly
+weights/reserved/shared/blend1                -scenario shared -node blend -gpuonly
+weights/reserved/shared/blend2                -scenario shared -node blend -w 2 -gpuonly
+weights/reserved/shared/blend10               -scenario shared -node blend -w 10 -gpuonly
+weights/reserved/shared/fitmost3              -scenario shared -node fitmost -w 3 -gpuonly
+weights/reserved/shared/fitmost10             -scenario shared -node fitmost -w 10 -gpuonly
+weights/all_nodes/shared/default              -scenario shared -node default -nodes data/trace/openb_node_list_all_node.csv -allnodes
+weights/all_nodes/shared/devcount             -scenario shared -node devcount -nodes data/trace/openb_node_list_all_node.csv -allnodes
+weights/all_nodes/shared/blend2               -scenario shared -node blend -w 2 -nodes data/trace/openb_node_list_all_node.csv -allnodes
+weights/all_nodes/shared/blendall2            -scenario shared -node blendall -w 2 -nodes data/trace/openb_node_list_all_node.csv -allnodes
+weights/all_nodes/shared/fgd                  -scenario shared -node fgd -dev fgd -nodes data/trace/openb_node_list_all_node.csv -allnodes
+weights/mixed/mig/default                     -scenario mig -node default
+weights/mixed/mig/devcount                    -scenario mig -node devcount
+weights/mixed/mig/devcap                      -scenario mig -node devcap
+weights/mixed/mig/cpupack                     -scenario mig -node cpupack
+weights/mixed/mig/fgd                         -scenario mig -node fgd -dev fgd
+weights/mixed/mig/blend1                      -scenario mig -node blend
+weights/mixed/mig/blend2                      -scenario mig -node blend -w 2
+weights/mixed/mig/blend10                     -scenario mig -node blend -w 10
+weights/mixed/mig/blendall2                   -scenario mig -node blendall -w 2
+weights/mixed/mig/blendall10                  -scenario mig -node blendall -w 10
+weights/mixed/mig/fitmost3                    -scenario mig -node fitmost -w 3
+weights/mixed/mig/fitmost10                   -scenario mig -node fitmost -w 10
+weights/reserved/mig/default                  -scenario mig -node default -gpuonly
+weights/reserved/mig/random                   -scenario mig -node random -gpuonly
+weights/reserved/mig/cpupack                  -scenario mig -node cpupack -gpuonly
+weights/reserved/mig/devcount                 -scenario mig -node devcount -gpuonly
+weights/reserved/mig/devcap                   -scenario mig -node devcap -gpuonly
+weights/reserved/mig/bestfit                  -scenario mig -node bestfit -gpuonly
+weights/reserved/mig/fgd                      -scenario mig -node fgd -dev fgd -gpuonly
+weights/reserved/mig/blend1                   -scenario mig -node blend -gpuonly
+weights/reserved/mig/blend2                   -scenario mig -node blend -w 2 -gpuonly
+weights/reserved/mig/blend10                  -scenario mig -node blend -w 10 -gpuonly
+weights/reserved/mig/fitmost3                 -scenario mig -node fitmost -w 3 -gpuonly
+weights/reserved/mig/fitmost10                -scenario mig -node fitmost -w 10 -gpuonly
+weights/reserved/mig/default-pref             -scenario mig -node default -dev pref -gpuonly
+weights/reserved/mig/blend2-pref              -scenario mig -node blend -w 2 -dev pref -gpuonly
+weights/all_nodes/mig/default                 -scenario mig -node default -nodes data/trace/openb_node_list_all_node.csv -allnodes
+weights/all_nodes/mig/devcount                -scenario mig -node devcount -nodes data/trace/openb_node_list_all_node.csv -allnodes
+weights/all_nodes/mig/blend2                  -scenario mig -node blend -w 2 -nodes data/trace/openb_node_list_all_node.csv -allnodes
+weights/all_nodes/mig/blendall2               -scenario mig -node blendall -w 2 -nodes data/trace/openb_node_list_all_node.csv -allnodes
+weights/all_nodes/mig/fgd                     -scenario mig -node fgd -dev fgd -nodes data/trace/openb_node_list_all_node.csv -allnodes
+departures/mixed/shared/blend2/load0.9        -mode churn -scenario shared -node blend -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99
+departures/mixed/shared/blendall2/load0.9     -mode churn -scenario shared -node blendall -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99
+departures/reserved/shared/default/load0.9    -mode churn -scenario shared -node default -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99 -gpuonly
+departures/reserved/shared/blend2/load0.9     -mode churn -scenario shared -node blend -w 2 -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99 -gpuonly
+departures/reserved/shared/devcount/load0.9   -mode churn -scenario shared -node devcount -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99 -gpuonly
+departures/mixed/shared/blend2/load0.75       -mode churn -scenario shared -node blend -w 2 -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.99
+departures/mixed/shared/blendall2/load0.75    -mode churn -scenario shared -node blendall -w 2 -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.99
+departures/reserved/shared/default/load0.75   -mode churn -scenario shared -node default -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.99 -gpuonly
+departures/reserved/shared/blend2/load0.75    -mode churn -scenario shared -node blend -w 2 -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.99 -gpuonly
+departures/reserved/shared/devcount/load0.75  -mode churn -scenario shared -node devcount -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.99 -gpuonly
+departures/mixed/mig/default/load0.9          -mode churn -scenario mig -node default -rho 0.9 -arrivals 400000 -warm 0.5 -durcap 0.99
+departures/mixed/mig/default-pref/load0.9     -mode churn -scenario mig -node default -dev pref -rho 0.9 -arrivals 400000 -warm 0.5 -durcap 0.99
+departures/mixed/mig/devcount/load0.9         -mode churn -scenario mig -node devcount -rho 0.9 -arrivals 400000 -warm 0.5 -durcap 0.99
+departures/mixed/mig/blendall2/load0.9        -mode churn -scenario mig -node blendall -w 2 -rho 0.9 -arrivals 400000 -warm 0.5 -durcap 0.99

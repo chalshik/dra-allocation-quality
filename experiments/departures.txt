@@ -1,0 +1,8 @@
+# seeds: 2-11
+mixed/shared/default/load0.9      -mode churn -scenario shared -node default -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99
+mixed/shared/default/load0.75     -mode churn -scenario shared -node default -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.99
+mixed/shared/devcount/load0.9     -mode churn -scenario shared -node devcount -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99
+mixed/shared/devcount/load0.75    -mode churn -scenario shared -node devcount -rho 0.75 -arrivals 800000 -warm 0.5 -durcap 0.99
+mixed/mig/blend2/load0.9          -mode churn -scenario mig -node blend -w 2 -rho 0.9 -arrivals 400000 -warm 0.5 -durcap 0.99
+all_nodes/shared/default/load0.9  -mode churn -scenario shared -node default -nodes data/trace/openb_node_list_all_node.csv -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99 -allnodes
+all_nodes/shared/blend2/load0.9   -mode churn -scenario shared -node blend -w 2 -nodes data/trace/openb_node_list_all_node.csv -rho 0.9 -arrivals 800000 -warm 0.5 -durcap 0.99 -allnodes

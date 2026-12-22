@@ -1,0 +1,635 @@
+Points of GPU capacity (or of offered GPU-time) unless a line says otherwise.
+A - B: mean [95 % interval] of the paired difference.
+
+The trace
+  GPU nodes: 1213
+  GPUs: 6212
+  nodes with 8, 4, 2, 1 GPUs: 617, 54, 518, 24
+  8-GPU nodes with 128 cores: 39
+  CPU-only nodes: 310
+  tasks: 8152
+  CPU-only tasks: 1088
+  median cores of a CPU-only task: 12.50
+  tasks with a fraction of a GPU: 3078
+  tasks with one whole GPU: 3911
+  tasks with several GPUs: 75
+  tasks with 8 GPUs: 44
+
+Device choice within a node
+  shared, default score: best fit - first fit: -0.05 [-0.13, +0.02]  (not resolved)
+  shared, devcount: best fit - first fit: -0.02 [-0.08, +0.04]  (not resolved)
+  MIG, default score: name order - preferred order: +1.89 [+1.76, +2.01]
+  MIG, default score: preferred order - best fit: -0.01 [-0.02, +0.01]  (not resolved)
+  MIG, devcount: name order - preferred order: +0.07 [-0.00, +0.14]  (not resolved)
+  MIG, devcount: preferred order - best fit: +0.00 [+0.00, +0.00]  (not resolved)
+
+Node choice
+  shared: default - devcount: +1.48 [+1.30, +1.66]
+  shared: devcount - FGD: -0.13 [-0.29, +0.03]  (not resolved)
+  shared: unallocated under default (%): 7.23
+  shared: unallocated under devcount (%): 5.75
+  shared: unallocated under fgd (%): 5.89
+  shared: unallocated under random (%): 13.01
+  shared: unallocated under cpupack (%): 11.50
+  shared: unallocated under bestfit (%): 6.18
+  shared: unallocated under devcap (%): 5.74
+  mig: default - devcount: +3.74 [+3.56, +3.91]
+  mig: devcount - FGD: +0.29 [+0.19, +0.39]  (not resolved)
+  mig: unallocated under default (%): 13.54
+  mig: unallocated under devcount (%): 9.81
+  mig: unallocated under fgd (%): 9.52
+  mig: unallocated under random (%): 17.72
+  mig: unallocated under cpupack (%): 13.88
+  mig: unallocated under bestfit (%): 10.16
+  mig: unallocated under devcap (%): 9.71
+  whole: default - devcount: +0.99 [+0.82, +1.16]
+  whole: devcount - FGD: +0.23 [+0.17, +0.30]  (not resolved)
+  whole: unallocated under default (%): 19.44
+  whole: unallocated under devcount (%): 18.45
+  whole: unallocated under fgd (%): 18.22
+  whole: unallocated under random (%): 21.38
+  whole: unallocated under cpupack (%): 19.90
+  whole: unallocated under bestfit (%): 18.58
+  MIG, preferred order: default - devcount: +1.92 [+1.78, +2.07]
+  MIG: default in name order - devcount in preferred order: +3.81 [+3.61, +4.01]
+  shared, reserved cluster: devcount - FGD: +0.40 [+0.29, +0.51]
+  mig, reserved cluster: devcount - FGD: +0.40 [+0.33, +0.46]
+  shared: random - published 13.70: -0.69
+  shared: FGD - published 4.77: 1.12
+
+When demand is lost
+  shared, default: lost at full load (multi-GPU, smaller): 4.31, 2.93
+  shared, default: first multi-GPU loss (mean, median, min, max): 12.00, 8.00, 1.00, 41.00
+  shared, devcount: lost at full load (multi-GPU, smaller): 0.47, 5.29
+  shared, devcount: first multi-GPU loss (mean, median, min, max): 96.00, 96.00, 94.00, 98.00
+  shared: first 0.1 points lost, devcount - default: +82.80 [+73.87, +91.73]
+  mig, default: lost at full load (multi-GPU, smaller): 4.50, 9.05
+  mig, default: first multi-GPU loss (mean, median, min, max): 12.00, 8.00, 1.00, 41.00
+  mig, devcount: lost at full load (multi-GPU, smaller): 0.71, 9.11
+  mig, devcount: first multi-GPU loss (mean, median, min, max): 91.40, 91.50, 90.00, 94.00
+  mig: first 0.1 points lost, devcount - default: +78.50 [+69.59, +87.41]
+  whole, default: lost at full load (multi-GPU, smaller): 4.49, 14.96
+  whole, default: first multi-GPU loss (mean, median, min, max): 11.50, 8.00, 1.00, 36.00
+  whole, devcount: lost at full load (multi-GPU, smaller): 1.37, 17.09
+  whole, devcount: first multi-GPU loss (mean, median, min, max): 83.20, 83.00, 80.00, 88.00
+  whole: first 0.1 points lost, devcount - default: +70.40 [+62.38, +78.42]
+  shared, blend2: first multi-GPU loss (mean, median, min, max): 25.70, 20.00, 11.00, 63.00
+  shared, blendall2: first multi-GPU loss (mean, median, min, max): 34.60, 30.00, 23.00, 63.00
+  shared, fitmost3: first multi-GPU loss (mean, median, min, max): 91.90, 92.00, 91.00, 94.00
+  shared, cpupack: first multi-GPU loss (mean, median, min, max): 90.30, 90.00, 88.00, 94.00
+  shared, blend2: lost at full load (multi-GPU, smaller): 2.20, 10.31
+  shared, blendall2: lost at full load (multi-GPU, smaller): 0.90, 4.81
+
+The scoped and the extended score
+  shared, mixed: unallocated under default (%): 7.23
+  shared, mixed: unallocated under devcount (%): 5.75
+  shared, mixed: unallocated under fgd (%): 5.89
+  shared, mixed: unallocated under blend2 (%): 12.50
+  shared, mixed: unallocated under blendall2 (%): 5.71
+  shared, reserved: unallocated under default (%): 6.63
+  shared, reserved: unallocated under devcount (%): 5.81
+  shared, reserved: unallocated under fgd (%): 5.41
+  shared, reserved: unallocated under blend2 (%): 5.71
+  shared, mixed: blend1 - default: +4.65 [+4.27, +5.02]
+  shared, mixed: blend2 - default: +5.27 [+4.90, +5.64]
+  shared, mixed: blend10 - default: +5.32 [+4.97, +5.68]
+  shared, mixed: blendall2 - blend2: -6.80 [-7.10, -6.50]
+  shared, mixed: blendall2 - devcount: -0.05 [-0.15, +0.06]  (not resolved)
+  shared, mixed: blendall10 - devcount: +0.41 [+0.32, +0.49]
+  shared, mixed: cpupack - default: +4.26 [+3.96, +4.57]
+  shared, mixed: fitmost3 - default: +2.26 [+1.96, +2.56]
+  shared, mixed: fitmost10 - default: +2.70 [+2.41, +2.99]
+  shared, reserved: blend2 - default: -0.92 [-1.11, -0.72]
+  shared, reserved: blend2 - devcount: -0.10 [-0.19, -0.01]  (not resolved)
+  shared, with CPU-only nodes: blend2 - default: +4.04 [+3.74, +4.33]
+  shared, with CPU-only nodes: blendall2 - devcount: -0.14 [-0.21, -0.07]  (not resolved)
+  shared, with CPU-only nodes: default - devcount: +0.97 [+0.82, +1.13]
+  shared, mixed: lost by 50 % load, blend2 - default: -0.98 [-1.22, -0.74]
+  shared, mixed: lost by 85 % load, blend2 - default: -2.08 [-2.38, -1.78]
+  shared, mixed: lost by 90 % load, blend2 - default: -1.06 [-1.69, -0.43]
+  shared, mixed: lost by 95 % load, blend2 - default: +3.50 [+2.96, +4.05]
+  shared, mixed: load from which blend2 stays behind, by seed: 93.00, 90.00, 92.00, 92.00, 93.00, 93.00, 92.00, 91.00, 91.00, 92.00
+  mig, mixed: unallocated under default (%): 13.54
+  mig, mixed: unallocated under devcount (%): 9.81
+  mig, mixed: unallocated under fgd (%): 9.52
+  mig, mixed: unallocated under blend2 (%): 14.31
+  mig, mixed: unallocated under blendall2 (%): 10.14
+  mig, reserved: unallocated under default (%): 12.84
+  mig, reserved: unallocated under devcount (%): 9.88
+  mig, reserved: unallocated under fgd (%): 9.49
+  mig, reserved: unallocated under blend2 (%): 10.14
+  mig, mixed: blend1 - default: +0.32 [+0.06, +0.59]
+  mig, mixed: blend2 - default: +0.77 [+0.52, +1.02]
+  mig, mixed: blend10 - default: +0.89 [+0.68, +1.10]
+  mig, mixed: blendall2 - blend2: -4.17 [-4.40, -3.94]
+  mig, mixed: blendall2 - devcount: +0.34 [+0.26, +0.41]
+  mig, mixed: blendall10 - devcount: +0.64 [+0.52, +0.75]
+  mig, mixed: cpupack - default: +0.34 [+0.06, +0.62]
+  mig, mixed: fitmost3 - default: -1.01 [-1.28, -0.75]
+  mig, mixed: fitmost10 - default: -0.32 [-0.56, -0.08]
+  mig, reserved: blend2 - default: -2.70 [-2.85, -2.55]
+  mig, reserved: blend2 - devcount: +0.26 [+0.15, +0.36]  (not resolved)
+  mig, with CPU-only nodes: blend2 - default: -0.18 [-0.43, +0.06]  (not resolved)
+  mig, with CPU-only nodes: blendall2 - devcount: +0.29 [+0.20, +0.38]  (not resolved)
+  mig, with CPU-only nodes: default - devcount: +3.26 [+3.06, +3.47]
+  mig, mixed: lost by 50 % load, blend2 - default: -1.13 [-1.37, -0.90]
+  mig, mixed: lost by 85 % load, blend2 - default: -2.23 [-2.55, -1.91]
+  mig, mixed: lost by 90 % load, blend2 - default: +0.21 [-0.13, +0.55]  (not resolved)
+  mig, mixed: lost by 95 % load, blend2 - default: +0.64 [+0.39, +0.89]
+  mig, mixed: load from which blend2 stays behind, by seed: 95.00, 89.00, 91.00, 90.00, never, 95.00, 91.00, 90.00, 89.00, 91.00
+  shared, mixed: default lost by 85 % load (multi-GPU, smaller): 3.30, 0.00
+  shared, mixed: blend2 lost by 85 % load (multi-GPU, smaller): 1.22, 0.00
+  whole: blend2 - default: +0.94 [+0.78, +1.10]
+  whole: blend2 - blendall2: +1.95 [+1.82, +2.08]
+  whole: blendall2 - devcount: -0.02 [-0.10, +0.07]  (not resolved)
+  MIG in preferred order: blend2 - default: +2.67 [+2.42, +2.93]
+  MIG in preferred order: blend2 - blendall2: +4.56 [+4.28, +4.83]
+  MIG in preferred order: blendall2 - devcount: +0.04 [-0.06, +0.14]  (not resolved)
+
+Tasks turned away
+  shared, mixed: tasks lost under default: 226.10
+  shared, mixed: tasks lost under devcount: 401.90
+  shared, mixed: tasks lost under blend2: 799.40
+  shared, mixed: tasks lost under blendall2: 369.60
+  shared, mixed: tasks lost, blend2 - default: +573.30 [+539.76, +606.84]
+  shared, mixed: tasks lost, blendall2 - default: +143.50 [+112.75, +174.25]
+  shared: tasks lost, devcount - default: +175.80 [+144.03, +207.57]
+  mig: tasks lost, devcount - default: -23.30 [-48.41, +1.81]  (not resolved)
+  whole: tasks lost, devcount - default: +143.80 [+113.42, +174.18]
+
+Why the scoped score backfires
+  ties to first: blend2 - default: +5.31 [+4.96, +5.65]
+  ties to last: blend2 - default: +5.29 [+4.94, +5.64]
+  ties to lowidx: blend2 - default: +5.21 [+4.89, +5.53]
+  weight 0.25: blend - default: +1.42 [+1.30, +1.54]
+  weight 0.5: blend - default: +2.05 [+1.80, +2.29]
+  weight 1: blend - default: +4.65 [+4.27, +5.02]
+  weight 2: blend - default: +5.27 [+4.90, +5.64]
+  device-first ranking (lex) - default: +5.32 [+4.97, +5.68]
+  lex and blend10 are the same run for run: yes
+  lexall - devcount: +0.41 [+0.32, +0.49]
+  CPU requests of CPU-only pods x 0.5: change of the gap: -2.47 [-2.69, -2.24]
+  CPU-only pods, CPU x 0.25: blend2 - default: +1.44 [+1.14, +1.74]
+  CPU-only pods, CPU x 0.25: change of the gap: -3.83 [-4.10, -3.56]
+  CPU-only pods, memory x 0.25: blend2 - default: +6.32 [+6.09, +6.55]
+  CPU-only pods, memory x 0.25: change of the gap: +1.05 [+0.83, +1.26]
+  CPU-only pods, CPU and memory x 0.25: blend2 - default: +0.67 [+0.43, +0.90]
+  CPU-only pods, CPU and memory x 0.25: change of the gap: -4.61 [-4.94, -4.27]
+  CPU-only pods, memory once CPU is cut: change of the gap: -0.77 [-0.98, -0.57]
+  idle GPUs under default: 81.00
+  nodes with an idle GPU under default: 49.10
+  most nodes with every GPU idle under default: 0.00
+  idle GPUs under devcount: 47.10
+  nodes with an idle GPU under devcount: 36.70
+  most nodes with every GPU idle under devcount: 0.00
+  idle GPUs under blend2: 399.40
+  nodes with an idle GPU under blend2: 207.00
+  most nodes with every GPU idle under blend2: 0.00
+  idle GPUs on nodes short of CPU under default: 81.00
+  idle GPUs on nodes short of CPU under blend2: 397.00
+  idle GPUs on nodes short of CPU, blend2 - default: +316.00 [+290.99, +341.01]
+  idle GPUs, blend2 - default: +318.40 [+293.20, +343.60]
+  unallocated capacity in GPUs, blend2 - default: 327.59
+  idle GPUs on nodes short of CPU but not of memory, blend2 - default: +235.60 [+211.04, +260.16]
+  stranded GPUs, blend2 - default: +318.40 [+293.20, +343.60]
+  CPU allocated on GPU nodes (%), blend2 - default: -3.38 [-3.60, -3.15]
+
+CPU-only pods
+  5 % CPU-only tasks: number, mean cores: 375, 17.40
+  5 % CPU-only tasks: blend2 - default: +1.87 [+1.44, +2.29]
+  5 % CPU-only tasks: blendall2 - devcount: -0.12 [-0.23, -0.01]  (not resolved)
+  5 % CPU-only tasks: blendall2 - default: -0.99 [-1.22, -0.76]
+  10 % CPU-only tasks: number, mean cores: 789, 17.81
+  10 % CPU-only tasks: blend2 - default: +3.70 [+3.34, +4.07]
+  10 % CPU-only tasks: blendall2 - devcount: -0.15 [-0.27, -0.04]  (not resolved)
+  10 % CPU-only tasks: blendall2 - default: -1.53 [-1.69, -1.37]
+  13 % CPU-only tasks: number, mean cores: 1088, 17.65
+  13 % CPU-only tasks: blend2 - default: +5.27 [+4.90, +5.64]
+  13 % CPU-only tasks: blendall2 - devcount: -0.05 [-0.15, +0.06]  (not resolved)
+  13 % CPU-only tasks: blendall2 - default: -1.52 [-1.72, -1.33]
+  20 % CPU-only tasks: number, mean cores: 1768, 17.54
+  20 % CPU-only tasks: blend2 - default: +9.22 [+8.90, +9.54]
+  20 % CPU-only tasks: blendall2 - devcount: +0.15 [-0.10, +0.41]  (not resolved)
+  20 % CPU-only tasks: blendall2 - default: -2.40 [-2.73, -2.07]
+  25 % CPU-only tasks: number, mean cores: 2356, 17.50
+  25 % CPU-only tasks: blend2 - default: +10.93 [+10.48, +11.37]
+  25 % CPU-only tasks: blendall2 - devcount: +1.86 [+1.71, +2.02]
+  25 % CPU-only tasks: blendall2 - default: -0.71 [-1.08, -0.35]
+  blend2 - default, 10 % CPU-only tasks against 5 % CPU-only tasks (unpaired): +1.83 [+1.31, +2.36]
+  blend2 - default, 13 % CPU-only tasks against 10 % CPU-only tasks (unpaired): +1.57 [+1.09, +2.06]
+  blend2 - default, 20 % CPU-only tasks against 13 % CPU-only tasks (unpaired): +3.95 [+3.49, +4.40]
+  blend2 - default, 25 % CPU-only tasks against 20 % CPU-only tasks (unpaired): +1.70 [+1.19, +2.22]
+  blend2 - default, 25 % CPU-only tasks against 5 % CPU-only tasks (unpaired): +9.06 [+8.49, +9.63]
+  default: CPU-only pods' share of CPU on short nodes, elsewhere (%): 19.82, 23.88
+  default: the difference: -4.06 [-5.69, -2.44]
+  default: CPU-only pods placed next to an idle GPU (%): 29.14
+  blend2: CPU-only pods' share of CPU on short nodes, elsewhere (%): 26.29, 24.25
+  blend2: the difference: +2.04 [+1.26, +2.82]
+  blend2: CPU-only pods placed next to an idle GPU (%): 55.79
+  CPU-only pods' share of CPU on short nodes (%), blend2 - default: +6.47 [+5.12, +7.82]
+  ties of lex broken by packing: lexpack - lex: +2.15 [+1.79, +2.51]
+  ties of lexall broken by packing: lexpackall - lexall: +0.04 [-0.14, +0.22]  (not resolved)
+
+Other pod lists
+  20 % of demand from multi-GPU tasks: default - devcount: +6.62 [+5.82, +7.42]
+  30 % of demand from multi-GPU tasks: default - devcount: +11.74 [+10.83, +12.65]
+  40 % of demand from multi-GPU tasks: default - devcount: +17.12 [+15.86, +18.38]
+  50 % of demand from multi-GPU tasks: default - devcount: +22.91 [+22.31, +23.51]
+  33 % of GPU tasks name a GPU model: devcount - default: +4.10 [+3.61, +4.59]
+
+With the old formula
+  shared: best fit - first fit: +0.04 [-0.04, +0.12]  (not resolved)
+  MIG: name order - preferred order: +1.57 [+1.38, +1.76]
+  shared: blend1 - default: +4.98 [+4.62, +5.34]
+  shared: blend2 - default: +5.70 [+5.37, +6.03]
+  shared: blend10 - default: +5.69 [+5.42, +5.96]
+  shared, with CPU-only nodes: blend2 - default: +4.45 [+4.09, +4.82]
+  mig: blend1 - default: +0.81 [+0.51, +1.10]
+  mig: blend2 - default: +1.38 [+1.07, +1.69]
+  mig: blend10 - default: +1.41 [+1.09, +1.72]
+  mig, with CPU-only nodes: blend2 - default: +0.33 [+0.12, +0.54]
+  weight 0.25: blend - default: +1.16 [+0.92, +1.41]
+  weight 0.5: blend - default: +2.38 [+2.15, +2.60]
+  weight 1: blend - default: +4.98 [+4.62, +5.34]
+  weight 2: blend - default: +5.70 [+5.37, +6.03]
+
+Capacity, real against simulated
+  real: blend2 - default: +5.24 [+5.07, +5.40]
+  mixed/default: real - simulated: +0.07 [-0.11, +0.24]  (not resolved)
+  mixed/blend2: real - simulated: -0.01 [-0.14, +0.11]  (not resolved)
+  mixed/blendall2: real - simulated: -0.00 [-0.13, +0.13]  (not resolved)
+  reserved/default: real - simulated: -0.07 [-0.18, +0.03]  (not resolved)
+  reserved/blend2: real - simulated: +0.00 [-0.10, +0.11]  (not resolved)
+  mixed, blend2 - default: real - simulated: -0.08 [-0.33, +0.17]  (not resolved)
+  reserved, blend2 - default: real - simulated: +0.08 [-0.06, +0.22]  (not resolved)
+  second set, default: real - simulated: -0.06 [-0.19, +0.07]  (not resolved)
+  second set, default, every node scored: real - simulated: -0.14 [-0.26, -0.01]  (not resolved)
+  second set, blend2: real - simulated: +0.05 [-0.07, +0.16]  (not resolved)
+  second set, blend2, every node scored: real - simulated: -0.04 [-0.11, +0.03]  (not resolved)
+  second set, blendall2: real - simulated: +0.00 [-0.08, +0.08]  (not resolved)
+  second set, blendall2, every node scored: real - simulated: +0.06 [-0.02, +0.13]  (not resolved)
+  second set, real: blend2 - default: +5.43 [+5.08, +5.78]
+  second set, every node scored, real: blend2 - default: +5.35 [+5.05, +5.65]
+  old formula, mixed/blend2: real - simulated: -0.32 [-0.51, -0.13]
+
+Node choice, real against simulated
+  every node scored: placements checked, below the best score: 188175, 0
+  a sample of nodes scored: placements checked, below the best score: 188178, 13327
+
+The first lost multi-GPU task
+  seeds: 10
+  first loss needs one of the 39 largest 8-GPU nodes (seeds): 8
+  CPU request of those tasks (cores, min): 120.00
+  what ran out at the first loss (seeds): CPU or memory: 7, GPUs: 1, GPUs and CPU or memory: 2
+  what ran out at the first loss of another task (seeds): CPU or memory: 8, GPUs: 2
+  load of that loss (%; median, min, max): 26.00, 22, 46
+  load at which 10 or fewer 8-GPU nodes are idle: default, random, devcount: 30.00, 49.50, 93.00
+  load at which none of the 39 is idle: default: 12.50
+  lost tasks the allocator could have placed: 0
+
+Tasks that do not fit are lost
+  load 0.75: lost GPU-time, blend2 - default: -16.30 [-16.69, -15.91]
+  load 0.75: lost GPU-time, blend2 - blendall2: +6.96 [+6.58, +7.34]
+  load 0.75: lost GPU-time, blendall2 - devcount: +0.25 [+0.23, +0.27]  (not resolved)
+  load 0.75: lost GPU-time, default - devcount: +23.51 [+22.83, +24.19]
+  load 0.75, default: lost GPU-time (%): 23.51
+  load 0.75, default: lost share of 8-GPU GPU-time (mean, min, max): 99.98, 99.82, 100.00
+  load 0.75, default: utilization (%): 57.05
+  load 0.75, default: tasks lost (% of arrivals): 0.54
+  load 0.75, devcount: lost GPU-time (%): 0.00
+  load 0.75, devcount: lost share of 8-GPU GPU-time (mean, min, max): 0.00, 0.00, 0.01
+  load 0.75, devcount: utilization (%): 74.69
+  load 0.75, devcount: tasks lost (% of arrivals): 0.00
+  load 0.75, blend2: lost GPU-time (%): 7.21
+  load 0.75, blend2: lost share of 8-GPU GPU-time (mean, min, max): 30.64, 29.17, 33.46
+  load 0.75, blend2: utilization (%): 69.27
+  load 0.75, blend2: tasks lost (% of arrivals): 0.18
+  load 0.75, blendall2: lost GPU-time (%): 0.25
+  load 0.75, blendall2: lost share of 8-GPU GPU-time (mean, min, max): 1.06, 0.80, 1.24
+  load 0.75, blendall2: utilization (%): 74.50
+  load 0.75, blendall2: tasks lost (% of arrivals): 0.06
+  load 0.75: utilization, blend2 - default: +12.21 [+11.91, +12.52]
+  load 0.75: lost GPU-time of smaller tasks, blend2 - default: -0.00 [-0.00, +0.00]  (not resolved)
+  load 0.9: lost GPU-time, blend2 - default: -10.58 [-11.05, -10.10]
+  load 0.9: lost GPU-time, blend2 - blendall2: +12.67 [+12.19, +13.15]
+  load 0.9: lost GPU-time, blendall2 - devcount: +0.14 [+0.11, +0.18]  (not resolved)
+  load 0.9: lost GPU-time, default - devcount: +23.39 [+22.74, +24.04]
+  load 0.9, default: lost GPU-time (%): 23.52
+  load 0.9, default: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 0.9, default: utilization (%): 68.47
+  load 0.9, default: tasks lost (% of arrivals): 0.57
+  load 0.9, devcount: lost GPU-time (%): 0.13
+  load 0.9, devcount: lost share of 8-GPU GPU-time (mean, min, max): 0.54, 0.13, 0.96
+  load 0.9, devcount: utilization (%): 89.54
+  load 0.9, devcount: tasks lost (% of arrivals): 0.03
+  load 0.9, blend2: lost GPU-time (%): 12.94
+  load 0.9, blend2: lost share of 8-GPU GPU-time (mean, min, max): 55.03, 52.39, 58.44
+  load 0.9, blend2: utilization (%): 78.12
+  load 0.9, blend2: tasks lost (% of arrivals): 0.27
+  load 0.9, blendall2: lost GPU-time (%): 0.27
+  load 0.9, blendall2: lost share of 8-GPU GPU-time (mean, min, max): 1.16, 0.99, 1.42
+  load 0.9, blendall2: utilization (%): 89.41
+  load 0.9, blendall2: tasks lost (% of arrivals): 0.06
+  load 0.9: utilization, blend2 - default: +9.65 [+9.32, +9.98]
+  load 0.9: lost GPU-time of smaller tasks, blend2 - default: -0.00 [-0.00, -0.00]  (not resolved)
+  load 0.95: lost GPU-time, blend2 - default: -9.85 [-10.33, -9.38]
+  load 0.95: lost GPU-time, blend2 - blendall2: +11.50 [+11.05, +11.95]
+  load 0.95: lost GPU-time, blendall2 - devcount: -0.27 [-0.44, -0.10]  (not resolved)
+  load 0.95: lost GPU-time, default - devcount: +21.08 [+20.85, +21.32]
+  load 0.95, default: lost GPU-time (%): 23.52
+  load 0.95, default: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 0.95, default: utilization (%): 72.28
+  load 0.95, default: tasks lost (% of arrivals): 0.58
+  load 0.95, devcount: lost GPU-time (%): 2.43
+  load 0.95, devcount: lost share of 8-GPU GPU-time (mean, min, max): 10.18, 5.96, 15.97
+  load 0.95, devcount: utilization (%): 92.25
+  load 0.95, devcount: tasks lost (% of arrivals): 0.10
+  load 0.95, blend2: lost GPU-time (%): 13.66
+  load 0.95, blend2: lost share of 8-GPU GPU-time (mean, min, max): 58.09, 53.71, 61.92
+  load 0.95, blend2: utilization (%): 81.77
+  load 0.95, blend2: tasks lost (% of arrivals): 0.29
+  load 0.95, blendall2: lost GPU-time (%): 2.16
+  load 0.95, blendall2: lost share of 8-GPU GPU-time (mean, min, max): 9.09, 5.20, 13.26
+  load 0.95, blendall2: utilization (%): 92.51
+  load 0.95, blendall2: tasks lost (% of arrivals): 0.11
+  load 0.95: utilization, blend2 - default: +9.49 [+9.22, +9.76]
+  load 0.95: lost GPU-time of smaller tasks, blend2 - default: -0.00 [-0.00, +0.00]  (not resolved)
+  load 1.0: lost GPU-time, blend2 - default: -9.72 [-10.19, -9.24]
+  load 1.0: lost GPU-time, blend2 - blendall2: +7.75 [+7.34, +8.17]
+  load 1.0: lost GPU-time, blendall2 - devcount: -0.71 [-0.81, -0.62]
+  load 1.0: lost GPU-time, default - devcount: +16.76 [+16.50, +17.02]
+  load 1.0, default: lost GPU-time (%): 23.52
+  load 1.0, default: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 1.0, default: utilization (%): 76.09
+  load 1.0, default: tasks lost (% of arrivals): 0.58
+  load 1.0, devcount: lost GPU-time (%): 6.76
+  load 1.0, devcount: lost share of 8-GPU GPU-time (mean, min, max): 28.47, 26.12, 34.18
+  load 1.0, devcount: utilization (%): 92.66
+  load 1.0, devcount: tasks lost (% of arrivals): 0.21
+  load 1.0, blend2: lost GPU-time (%): 13.80
+  load 1.0, blend2: lost share of 8-GPU GPU-time (mean, min, max): 58.67, 55.03, 62.21
+  load 1.0, blend2: utilization (%): 85.87
+  load 1.0, blend2: tasks lost (% of arrivals): 0.31
+  load 1.0, blendall2: lost GPU-time (%): 6.05
+  load 1.0, blendall2: lost share of 8-GPU GPU-time (mean, min, max): 25.46, 22.52, 30.70
+  load 1.0, blendall2: utilization (%): 93.29
+  load 1.0, blendall2: tasks lost (% of arrivals): 0.21
+  load 1.0: utilization, blend2 - default: +9.78 [+9.52, +10.05]
+  load 1.0: lost GPU-time of smaller tasks, blend2 - default: -0.00 [-0.00, +0.00]  (not resolved)
+  load 1.1: lost GPU-time, blend2 - default: -4.78 [-5.05, -4.52]
+  load 1.1: lost GPU-time, blend2 - blendall2: +4.42 [+4.17, +4.66]
+  load 1.1: lost GPU-time, blendall2 - devcount: -0.71 [-0.87, -0.56]
+  load 1.1: lost GPU-time, default - devcount: +8.49 [+8.27, +8.70]
+  load 1.1, default: lost GPU-time (%): 23.79
+  load 1.1, default: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 1.1, default: utilization (%): 83.41
+  load 1.1, default: tasks lost (% of arrivals): 0.61
+  load 1.1, devcount: lost GPU-time (%): 15.30
+  load 1.1, devcount: lost share of 8-GPU GPU-time (mean, min, max): 64.49, 61.36, 68.62
+  load 1.1, devcount: utilization (%): 92.60
+  load 1.1, devcount: tasks lost (% of arrivals): 0.44
+  load 1.1, blend2: lost GPU-time (%): 19.00
+  load 1.1, blend2: lost share of 8-GPU GPU-time (mean, min, max): 80.79, 77.84, 82.68
+  load 1.1, blend2: utilization (%): 88.70
+  load 1.1, blend2: tasks lost (% of arrivals): 0.49
+  load 1.1, blendall2: lost GPU-time (%): 14.58
+  load 1.1, blendall2: lost share of 8-GPU GPU-time (mean, min, max): 61.31, 58.80, 65.30
+  load 1.1, blendall2: utilization (%): 93.38
+  load 1.1, blendall2: tasks lost (% of arrivals): 0.46
+  load 1.1: utilization, blend2 - default: +5.29 [+5.12, +5.47]
+  load 1.1: lost GPU-time of smaller tasks, blend2 - default: -0.27 [-0.31, -0.23]  (not resolved)
+  load 1.25: lost GPU-time, blend2 - default: -0.25 [-0.33, -0.17]  (not resolved)
+  load 1.25: lost GPU-time, blend2 - blendall2: +0.22 [+0.17, +0.26]  (not resolved)
+  load 1.25: lost GPU-time, blendall2 - devcount: -0.45 [-0.49, -0.41]
+  load 1.25: lost GPU-time, default - devcount: +0.01 [-0.08, +0.11]  (not resolved)
+  load 1.25, default: lost GPU-time (%): 25.07
+  load 1.25, default: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 1.25, default: utilization (%): 93.04
+  load 1.25, default: tasks lost (% of arrivals): 1.09
+  load 1.25, devcount: lost GPU-time (%): 25.06
+  load 1.25, devcount: lost share of 8-GPU GPU-time (mean, min, max): 98.72, 98.21, 99.60
+  load 1.25, devcount: utilization (%): 93.13
+  load 1.25, devcount: tasks lost (% of arrivals): 1.61
+  load 1.25, blend2: lost GPU-time (%): 24.82
+  load 1.25, blend2: lost share of 8-GPU GPU-time (mean, min, max): 99.94, 99.78, 100.00
+  load 1.25, blend2: utilization (%): 93.37
+  load 1.25, blend2: tasks lost (% of arrivals): 1.40
+  load 1.25, blendall2: lost GPU-time (%): 24.61
+  load 1.25, blendall2: lost share of 8-GPU GPU-time (mean, min, max): 97.90, 96.71, 98.81
+  load 1.25, blendall2: utilization (%): 93.68
+  load 1.25, blendall2: tasks lost (% of arrivals): 1.59
+  load 1.25: utilization, blend2 - default: +0.33 [+0.25, +0.41]
+  load 1.25: lost GPU-time of smaller tasks, blend2 - default: -0.24 [-0.32, -0.15]  (not resolved)
+  load 1.5: lost GPU-time, blend2 - default: +0.02 [-0.02, +0.06]  (not resolved)
+  load 1.5: lost GPU-time, blend2 - blendall2: +0.02 [-0.02, +0.07]  (not resolved)
+  load 1.5: lost GPU-time, blendall2 - devcount: -0.15 [-0.21, -0.10]  (not resolved)
+  load 1.5: lost GPU-time, default - devcount: -0.15 [-0.18, -0.11]  (not resolved)
+  load 1.5, default: lost GPU-time (%): 37.03
+  load 1.5, default: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 1.5, default: utilization (%): 93.93
+  load 1.5, default: tasks lost (% of arrivals): 11.50
+  load 1.5, devcount: lost GPU-time (%): 37.18
+  load 1.5, devcount: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 1.5, devcount: utilization (%): 93.75
+  load 1.5, devcount: tasks lost (% of arrivals): 11.35
+  load 1.5, blend2: lost GPU-time (%): 37.05
+  load 1.5, blend2: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 1.5, blend2: utilization (%): 93.91
+  load 1.5, blend2: tasks lost (% of arrivals): 11.61
+  load 1.5, blendall2: lost GPU-time (%): 37.03
+  load 1.5, blendall2: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 1.5, blendall2: utilization (%): 93.90
+  load 1.5, blendall2: tasks lost (% of arrivals): 11.57
+  load 1.5: utilization, blend2 - default: -0.03 [-0.07, +0.01]  (not resolved)
+  load 1.5: lost GPU-time of smaller tasks, blend2 - default: +0.02 [-0.02, +0.06]  (not resolved)
+  load 2.0: lost GPU-time, blend2 - default: -0.03 [-0.07, +0.02]  (not resolved)
+  load 2.0: lost GPU-time, blend2 - blendall2: -0.01 [-0.05, +0.03]  (not resolved)
+  load 2.0: lost GPU-time, blendall2 - devcount: +0.23 [+0.19, +0.28]  (not resolved)
+  load 2.0: lost GPU-time, default - devcount: +0.25 [+0.21, +0.30]  (not resolved)
+  load 2.0, default: lost GPU-time (%): 53.54
+  load 2.0, default: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 2.0, default: utilization (%): 92.79
+  load 2.0, default: tasks lost (% of arrivals): 26.65
+  load 2.0, devcount: lost GPU-time (%): 53.29
+  load 2.0, devcount: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 2.0, devcount: utilization (%): 93.36
+  load 2.0, devcount: tasks lost (% of arrivals): 25.91
+  load 2.0, blend2: lost GPU-time (%): 53.51
+  load 2.0, blend2: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 2.0, blend2: utilization (%): 92.81
+  load 2.0, blend2: tasks lost (% of arrivals): 26.60
+  load 2.0, blendall2: lost GPU-time (%): 53.52
+  load 2.0, blendall2: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  load 2.0, blendall2: utilization (%): 92.78
+  load 2.0, blendall2: tasks lost (% of arrivals): 26.65
+  load 2.0: utilization, blend2 - default: +0.01 [-0.02, +0.04]  (not resolved)
+  load 2.0: lost GPU-time of smaller tasks, blend2 - default: -0.03 [-0.07, +0.02]  (not resolved)
+
+Other clusters
+  MIG, load 0.9: blend2 - default: -11.24 [-11.75, -10.73]
+  MIG, load 0.9: default - devcount: +22.75 [+22.39, +23.11]
+  with CPU-only nodes, load 0.9: blend2 - default: -13.83 [-14.17, -13.49]
+  reserved, load 0.75: default - devcount: +24.49 [+23.88, +25.10]
+  reserved, load 0.75: blend2 - default: -24.27 [-24.87, -23.66]
+  reserved, load 0.9: default - devcount: +24.39 [+23.83, +24.95]
+  reserved, load 0.9: blend2 - default: -24.20 [-24.76, -23.63]
+
+Other caps on task duration
+  95th percentile: 8-GPU tasks' share of GPU-time in the trace (%): 12.49
+  95th percentile, load 0.75: blend2 - default: -4.64 [-4.84, -4.45]
+  95th percentile, load 0.75: blend2 - blendall2: +7.23 [+6.95, +7.52]
+  95th percentile, load 0.75: blendall2 - devcount: +0.50 [+0.46, +0.53]
+  95th percentile, load 0.75: default - devcount: +12.37 [+12.04, +12.71]
+  95th percentile, load 0.75, default: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  95th percentile, load 0.75, blend2: lost share of 8-GPU GPU-time (mean, min, max): 62.49, 59.36, 64.83
+  95th percentile, load 0.75, default: utilization (%): 65.55
+  95th percentile, load 0.75, devcount: utilization (%): 74.83
+  95th percentile, load 0.75, blend2: utilization (%): 69.03
+  95th percentile, load 0.75, blendall2: utilization (%): 74.46
+  95th percentile, load 0.9: blend2 - default: -2.34 [-2.51, -2.17]
+  95th percentile, load 0.9: blend2 - blendall2: +9.46 [+9.23, +9.69]
+  95th percentile, load 0.9: blendall2 - devcount: +0.11 [+0.06, +0.16]  (not resolved)
+  95th percentile, load 0.9: default - devcount: +11.91 [+11.61, +12.22]
+  95th percentile, load 0.9, default: lost share of 8-GPU GPU-time (mean, min, max): 100.00, 100.00, 100.00
+  95th percentile, load 0.9, blend2: lost share of 8-GPU GPU-time (mean, min, max): 81.11, 78.40, 83.51
+  95th percentile, load 0.9, default: utilization (%): 78.66
+  95th percentile, load 0.9, devcount: utilization (%): 89.37
+  95th percentile, load 0.9, blend2: utilization (%): 80.77
+  95th percentile, load 0.9, blendall2: utilization (%): 89.27
+  99.9th percentile: 8-GPU tasks' share of GPU-time in the trace (%): 14.91
+  99.9th percentile, load 0.75: blend2 - default: -13.67 [-14.54, -12.80]
+  99.9th percentile, load 0.75: blend2 - blendall2: +0.00 [+0.00, +0.00]  (not resolved)
+  99.9th percentile, load 0.75: blendall2 - devcount: +0.04 [+0.04, +0.04]  (not resolved)
+  99.9th percentile, load 0.75: default - devcount: +13.71 [+12.84, +14.58]
+  99.9th percentile, load 0.75, default: lost share of 8-GPU GPU-time (mean, min, max): 93.17, 92.29, 95.49
+  99.9th percentile, load 0.75, blend2: lost share of 8-GPU GPU-time (mean, min, max): 0.28, 0.19, 0.35
+  99.9th percentile, load 0.75, default: utilization (%): 41.25
+  99.9th percentile, load 0.75, devcount: utilization (%): 51.23
+  99.9th percentile, load 0.75, blend2: utilization (%): 51.20
+  99.9th percentile, load 0.75, blendall2: utilization (%): 51.20
+  99.9th percentile, load 0.9: blend2 - default: -13.80 [-14.65, -12.96]
+  99.9th percentile, load 0.9: blend2 - blendall2: +0.29 [+0.10, +0.47]  (not resolved)
+  99.9th percentile, load 0.9: blendall2 - devcount: +0.04 [+0.04, +0.04]  (not resolved)
+  99.9th percentile, load 0.9: default - devcount: +14.13 [+13.29, +14.97]
+  99.9th percentile, load 0.9, default: lost share of 8-GPU GPU-time (mean, min, max): 96.07, 95.02, 96.85
+  99.9th percentile, load 0.9, blend2: lost share of 8-GPU GPU-time (mean, min, max): 2.22, 0.30, 5.99
+  99.9th percentile, load 0.9, default: utilization (%): 44.77
+  99.9th percentile, load 0.9, devcount: utilization (%): 57.05
+  99.9th percentile, load 0.9, blend2: utilization (%): 56.96
+  99.9th percentile, load 0.9, blendall2: utilization (%): 57.02
+  no cap: 8-GPU tasks' share of GPU-time in the trace (%): 13.54
+  no cap, load 0.75: blend2 - default: -12.10 [-12.81, -11.39]
+  no cap, load 0.75: blend2 - blendall2: +0.00 [+0.00, +0.00]  (not resolved)
+  no cap, load 0.75: blendall2 - devcount: +0.04 [+0.03, +0.04]  (not resolved)
+  no cap, load 0.75: default - devcount: +12.14 [+11.43, +12.84]
+  no cap, load 0.75, default: lost share of 8-GPU GPU-time (mean, min, max): 90.91, 89.25, 93.11
+  no cap, load 0.75, blend2: lost share of 8-GPU GPU-time (mean, min, max): 0.28, 0.19, 0.35
+  no cap, load 0.75, default: utilization (%): 39.59
+  no cap, load 0.75, devcount: utilization (%): 48.30
+  no cap, load 0.75, blend2: utilization (%): 48.28
+  no cap, load 0.75, blendall2: utilization (%): 48.28
+  no cap, load 0.9: blend2 - default: -12.59 [-13.35, -11.83]
+  no cap, load 0.9: blend2 - blendall2: +0.03 [-0.02, +0.08]  (not resolved)
+  no cap, load 0.9: blendall2 - devcount: +0.04 [+0.03, +0.04]  (not resolved)
+  no cap, load 0.9: default - devcount: +12.66 [+11.89, +13.42]
+  no cap, load 0.9, default: lost share of 8-GPU GPU-time (mean, min, max): 94.79, 93.62, 97.01
+  no cap, load 0.9, blend2: lost share of 8-GPU GPU-time (mean, min, max): 0.50, 0.19, 1.78
+  no cap, load 0.9, default: utilization (%): 42.93
+  no cap, load 0.9, devcount: utilization (%): 53.93
+  no cap, load 0.9, blend2: utilization (%): 53.89
+  no cap, load 0.9, blendall2: utilization (%): 53.89
+
+Tasks that do not fit wait
+  load 0.75: measured window (h; mean, min, max): 79.76, 79.60, 80.20
+  load 0.75, default: 8-GPU tasks started, % of arrived (min, max): 43.49, 57.24
+  load 0.75, default: 8-GPU tasks still waiting at the end, % (min, max): 83.08, 100.00
+  load 0.75, default: median 8-GPU wait (h; mean, min, max): 39.51, 38.12, 40.43
+  load 0.75, default: mean 8-GPU wait (min): 2356.61
+  load 0.75, default: utilization (%): 66.08
+  load 0.75, devcount: 8-GPU tasks started, % of arrived (min, max): 100.00, 100.00
+  load 0.75, devcount: 8-GPU tasks still waiting at the end, % (min, max): 0.00, 0.00
+  load 0.75, devcount: median 8-GPU wait (h; mean, min, max): 0.00, 0.00, 0.00
+  load 0.75, devcount: mean 8-GPU wait (min): 0.00
+  load 0.75, devcount: utilization (%): 74.69
+  load 0.75, blend2: 8-GPU tasks started, % of arrived (min, max): 99.40, 100.37
+  load 0.75, blend2: 8-GPU tasks still waiting at the end, % (min, max): 0.00, 1.12
+  load 0.75, blend2: median 8-GPU wait (h; mean, min, max): 0.00, 0.00, 0.00
+  load 0.75, blend2: mean 8-GPU wait (min): 12.68
+  load 0.75, blend2: utilization (%): 74.69
+  load 0.75, blendall2: 8-GPU tasks started, % of arrived (min, max): 98.65, 101.55
+  load 0.75, blendall2: 8-GPU tasks still waiting at the end, % (min, max): 0.14, 2.40
+  load 0.75, blendall2: median 8-GPU wait (h; mean, min, max): 0.00, 0.00, 0.00
+  load 0.75, blendall2: mean 8-GPU wait (min): 35.50
+  load 0.75, blendall2: utilization (%): 74.69
+  load 0.75: utilization, blend2 - default: +8.60 [+7.95, +9.25]
+  load 0.75: mean 8-GPU wait (h), blend2 - default: -39.07 [-39.56, -38.57]
+  load 0.75: wait weighted by GPU-time (h), blend2 - default: -9.20 [-9.50, -8.90]
+  load 0.75: utilization, blend2 - blendall2: +0.00 [-0.01, +0.01]  (not resolved)
+  load 0.75: mean 8-GPU wait (h), blend2 - blendall2: -0.38 [-0.73, -0.03]
+  load 0.75: wait weighted by GPU-time (h), blend2 - blendall2: -0.01 [-0.02, +0.00]  (not resolved)
+  load 0.75: utilization, blendall2 - devcount: -0.00 [-0.01, +0.01]  (not resolved)
+  load 0.75: mean 8-GPU wait (h), blendall2 - devcount: +0.59 [+0.26, +0.92]
+  load 0.75: wait weighted by GPU-time (h), blendall2 - devcount: +0.01 [+0.01, +0.02]  (not resolved)
+  load 0.75: utilization, default - devcount: -8.60 [-9.25, -7.95]
+  load 0.75: mean 8-GPU wait (h), default - devcount: +39.28 [+38.80, +39.76]
+  load 0.75: wait weighted by GPU-time (h), default - devcount: +9.20 [+8.90, +9.51]
+  load 0.9: measured window (h; mean, min, max): 66.45, 66.30, 66.80
+  load 0.9, default: 8-GPU tasks started, % of arrived (min, max): 27.22, 36.93
+  load 0.9, default: 8-GPU tasks still waiting at the end, % (min, max): 100.00, 100.00
+  load 0.9, default: median 8-GPU wait (h; mean, min, max): 32.93, 31.76, 33.69
+  load 0.9, default: mean 8-GPU wait (min): 1988.04
+  load 0.9, default: utilization (%): 75.09
+  load 0.9, devcount: 8-GPU tasks started, % of arrived (min, max): 99.01, 100.46
+  load 0.9, devcount: 8-GPU tasks still waiting at the end, % (min, max): 0.00, 1.17
+  load 0.9, devcount: median 8-GPU wait (h; mean, min, max): 0.00, 0.00, 0.00
+  load 0.9, devcount: mean 8-GPU wait (min): 4.09
+  load 0.9, devcount: utilization (%): 89.66
+  load 0.9, blend2: 8-GPU tasks started, % of arrived (min, max): 98.84, 100.37
+  load 0.9, blend2: 8-GPU tasks still waiting at the end, % (min, max): 0.14, 1.53
+  load 0.9, blend2: median 8-GPU wait (h; mean, min, max): 0.02, 0.00, 0.04
+  load 0.9, blend2: mean 8-GPU wait (min): 16.08
+  load 0.9, blend2: utilization (%): 89.66
+  load 0.9, blendall2: 8-GPU tasks started, % of arrived (min, max): 98.30, 102.51
+  load 0.9, blendall2: 8-GPU tasks still waiting at the end, % (min, max): 0.05, 1.70
+  load 0.9, blendall2: median 8-GPU wait (h; mean, min, max): 0.00, 0.00, 0.00
+  load 0.9, blendall2: mean 8-GPU wait (min): 36.19
+  load 0.9, blendall2: utilization (%): 89.66
+  load 0.9: utilization, blend2 - default: +14.57 [+13.76, +15.38]
+  load 0.9: mean 8-GPU wait (h), blend2 - default: -32.87 [-33.09, -32.64]
+  load 0.9: wait weighted by GPU-time (h), blend2 - default: -7.74 [-7.99, -7.48]
+  load 0.9: utilization, blend2 - blendall2: +0.00 [-0.01, +0.02]  (not resolved)
+  load 0.9: mean 8-GPU wait (h), blend2 - blendall2: -0.34 [-0.57, -0.10]
+  load 0.9: wait weighted by GPU-time (h), blend2 - blendall2: +0.01 [+0.01, +0.02]  (not resolved)
+  load 0.9: utilization, blendall2 - devcount: -0.00 [-0.02, +0.01]  (not resolved)
+  load 0.9: mean 8-GPU wait (h), blendall2 - devcount: +0.53 [+0.30, +0.77]
+  load 0.9: wait weighted by GPU-time (h), blendall2 - devcount: +0.01 [+0.01, +0.02]  (not resolved)
+  load 0.9: utilization, default - devcount: -14.57 [-15.38, -13.76]
+  load 0.9: mean 8-GPU wait (h), default - devcount: +33.07 [+32.85, +33.28]
+  load 0.9: wait weighted by GPU-time (h), default - devcount: +7.76 [+7.50, +8.02]
+
+Agreement with the allocator
+  main grid: runs: 1490
+  main grid: allocator calls: 98309660
+  main grid: of these, not under first fit: 5433952
+  main grid: calls that chose another device than predicted: 0
+  main grid: feasibility checks: 11733761
+  main grid: feasibility checks that disagree: 0
+
+Cells run twice
+  pod_requests:default = score_mechanism:default: yes
+  pod_requests:blend2/cpu0.25 = score_mechanism:blend2/cpu0.25: yes
+  high_load:mixed/shared/default/load0.9 = departures:mixed/shared/default/load0.9: yes
+  high_load:mixed/shared/blend2/load0.9 = main_grid:departures/mixed/shared/blend2/load0.9: yes
+  device_models:whole/default = main_grid:policies/whole/default: yes
+  device_models:mig_preferred/devcount = main_grid:policies/mig/devcount-pref: yes
+  cpu_only_share:cpu100/blend2 = device_models:cpu100/blend2: yes
+  duration_caps:blend2/load0.9/cap0.99 = high_load:mixed/shared/blend2/load0.9: yes
+  cpu_only_placement:lexall = score_mechanism:lexall: yes
+  queue:no_queue/default/load0.9 = high_load:mixed/shared/default/load0.9: yes
+  first_loss:policies/shared/default = main_grid:policies/shared/default: yes
+
+Other Kubernetes versions
+  Kubernetes 1.38.0-rc.0, model features: runs, identical: 1490, 1490
+  Kubernetes 1.37.3, scheduler features: runs, identical: 1490, 1490
+  Kubernetes 1.37.4, model features: runs, identical: 1490, 1490
+  Kubernetes 1.38.0, scheduler features: runs, identical: 1490, 1490

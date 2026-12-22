@@ -1,0 +1,8 @@
+# seeds: 2-9
+# scheduler: real
+mixed/default               DRA_SCEN=shared DRA_POLICY=default DRA_W=2
+mixed/blend2                DRA_SCEN=shared DRA_POLICY=blend DRA_W=2
+mixed/blendall2             DRA_SCEN=shared DRA_POLICY=blendall DRA_W=2
+mixed/default/every_node    DRA_SCEN=shared DRA_POLICY=default DRA_W=2 DRA_PCT=100
+mixed/blend2/every_node     DRA_SCEN=shared DRA_POLICY=blend DRA_W=2 DRA_PCT=100
+mixed/blendall2/every_node  DRA_SCEN=shared DRA_POLICY=blendall DRA_W=2 DRA_PCT=100

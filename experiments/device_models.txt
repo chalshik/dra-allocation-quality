@@ -1,0 +1,14 @@
+# seeds: 2-11
+# validate seed: 2
+whole/default            -scenario whole -node default
+whole/devcount           -scenario whole -node devcount
+whole/blend2             -scenario whole -node blend -w 2
+whole/blendall2          -scenario whole -node blendall -w 2
+mig_preferred/default    -scenario mig -node default -dev pref
+mig_preferred/devcount   -scenario mig -node devcount -dev pref
+mig_preferred/blend2     -scenario mig -node blend -w 2 -dev pref
+mig_preferred/blendall2  -scenario mig -node blendall -w 2 -dev pref
+cpu100/default           -scenario shared -node default -pods data/trace/openb_pod_list_cpu100.csv
+cpu100/devcount          -scenario shared -node devcount -pods data/trace/openb_pod_list_cpu100.csv
+cpu100/blend2            -scenario shared -node blend -w 2 -pods data/trace/openb_pod_list_cpu100.csv
+cpu100/blendall2         -scenario shared -node blendall -w 2 -pods data/trace/openb_pod_list_cpu100.csv

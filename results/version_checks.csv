@@ -1,0 +1,5 @@
+date,kubernetes,commit,go,allocator_features,balanced_formula,compared_with,runs,identical_runs,identical_curves
+2026-12-05,1.38.0-rc.0,3e91cbdaaa528b0e35c86c33896b6b5f70b8b572,1.27.4,model,old,old_formula/main_grid,1490,1490,1350
+2026-12-13,1.37.3,f81a9c5f95912fd97b7c8aa4966301aeae84a253,1.26.6,scheduler,v1.37.3,main_grid,1490,1490,1350
+2026-12-17,1.37.4,f1f5c455cad34a306c94bf844cc68f5feb1ee861,1.26.6,model,v1.37.3,main_grid,1490,1490,1350
+2026-12-17,1.38.0,bc998a1c03da86cbfa27d4904077a94ac827033f,1.27.4,scheduler,v1.37.3,main_grid,1490,1490,1350

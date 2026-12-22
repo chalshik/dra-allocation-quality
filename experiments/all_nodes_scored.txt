@@ -1,0 +1,5 @@
+# seeds: 2-9
+# validate seed: 2
+shared/default    -scenario shared -node default -pct 100
+shared/blend2     -scenario shared -node blend -w 2 -pct 100
+shared/blendall2  -scenario shared -node blendall -w 2 -pct 100

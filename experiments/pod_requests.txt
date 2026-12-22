@@ -1,0 +1,9 @@
+# seeds: 2-11
+default                  -scenario shared -node default
+blend2                   -scenario shared -node blend -w 2
+default/cpu0.25          -scenario shared -node default -cpupodscale 0.25
+blend2/cpu0.25           -scenario shared -node blend -w 2 -cpupodscale 0.25
+default/mem0.25          -scenario shared -node default -mempodscale 0.25
+blend2/mem0.25           -scenario shared -node blend -w 2 -mempodscale 0.25
+default/cpu0.25_mem0.25  -scenario shared -node default -cpupodscale 0.25 -mempodscale 0.25
+blend2/cpu0.25_mem0.25   -scenario shared -node blend -w 2 -cpupodscale 0.25 -mempodscale 0.25
