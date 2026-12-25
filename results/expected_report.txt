@@ -79,6 +79,10 @@ When demand is lost
   shared, cpupack: first multi-GPU loss (mean, median, min, max): 90.30, 90.00, 88.00, 94.00
   shared, blend2: lost at full load (multi-GPU, smaller): 2.20, 10.31
   shared, blendall2: lost at full load (multi-GPU, smaller): 0.90, 4.81
+  shared, reserved cluster, default: lost at full load (multi-GPU, smaller): 5.15, 1.48
+  shared, default: lost multi-GPU demand, reserved - mixed cluster (unpaired): +0.84 [+0.28, +1.40]
+  mig, reserved cluster, default: lost at full load (multi-GPU, smaller): 5.23, 7.62
+  mig, default: lost multi-GPU demand, reserved - mixed cluster (unpaired): +0.72 [+0.17, +1.28]
 
 The scoped and the extended score
   shared, mixed: unallocated under default (%): 7.23

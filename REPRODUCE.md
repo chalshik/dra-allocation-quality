@@ -32,6 +32,7 @@ Where to find the main numbers:
 | §5, Table 2 | Tasks that do not fit are lost; Tasks that do not fit wait | lines for load 0.75 and 0.9 |
 | §5, queue | Tasks that do not fit wait | median wait 39.5 and 32.9 hours |
 | §6, Kubernetes versions | Other Kubernetes versions | 1,490 of 1,490 identical |
+| §7, multi-GPU demand without CPU-only pods | When demand is lost | 5.15 against 4.31 |
 
 ## 2. Rerun the simulator
 

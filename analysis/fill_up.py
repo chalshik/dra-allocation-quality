@@ -45,6 +45,11 @@ def lost_at(cell, load):
     return fmean(p[LOST[0]] for p in points), fmean(p[LOST[1]] + p[LOST[2]] for p in points)
 
 
+def multi_gpu_lost(cell):
+    """Lost multi-GPU demand of each run at full load, in points."""
+    return [next(p for p in c if p['arrived_pct'] == 100)['lost_multi_pct'] for c in curves(cell).values()]
+
+
 def lost_gap(a, b, load):
     """Lost demand of a minus b at an arrived load."""
     def at(cell):
@@ -113,6 +118,10 @@ def when_demand_is_lost():
     out['shared, cpupack: first multi-GPU loss (mean, median, min, max)'] = (fmean(first), median(first), min(first), max(first))
     for name in ('blend2', 'blendall2'):
         out[f'shared, {name}: lost at full load (multi-GPU, smaller)'] = lost_at(mixed('shared', name), 100)
+    for d in ('shared', 'mig'):
+        out[f'{d}, reserved cluster, default: lost at full load (multi-GPU, smaller)'] = lost_at(reserved(d, 'default'), 100)
+        out[f'{d}, default: lost multi-GPU demand, reserved - mixed cluster (unpaired)'] = welch(
+            multi_gpu_lost(reserved(d, 'default')), multi_gpu_lost(policy(d, 'default')))
     return out
 
 
