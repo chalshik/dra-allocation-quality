@@ -15,11 +15,11 @@
 | In the results | In the paper | |
 |---|---|---|
 | `default` | default | the default scores of kube-scheduler |
-| `devcount` | devcount | the node with the largest share of its GPUs in use |
+| `devcount` | devcount | the node with the largest share of its GPUs in use, counting the GPUs the pod requests |
 | `fgd` | FGD | least growth of fragmentation (Weng et al. 2023) |
-| `blend2` | scoped score, blend(2) | default scores plus a device score with weight 2, for GPU pods only |
-| `blendall2` | extended score, blend+avoid(2) | the same, and CPU-only pods prefer nodes whose GPUs are already in use |
-| `lex`, `lexall` | device-first | as the two above, but the device score decides and the default scores break ties |
+| `blend2` | scoped score | default scores plus a device score with weight 2, for GPU pods only |
+| `blendall2` | extended score | the same, and CPU-only pods prefer nodes whose GPUs are already in use |
+| `lex`, `lexall` | the device score alone, ties broken by the default | as the two above, but the device score decides and the default scores break ties |
 
 `simulator/src/policy.go` defines all of them. After a policy, `-pref` stands for the preferred MIG order and `-bf` for best fit within the node; otherwise the allocator takes the first fit.
 

@@ -25,8 +25,8 @@ INK, SOFT, GREY = '#404040', '#6b6b6b', '#a8a8a8'
 STYLE = {'default': ('default', '#257de0', '-', 'o'),
          'devcount': ('devcount', '#f47230', '--', 's'),
          'fgd': ('FGD', '#00b894', ':', '^'),
-         'blend2': ('blend(2)', '#f2a600', '-.', 'D'),
-         'blendall2': ('blend+avoid(2)', '#ee7fac', (0, (5, 1, 1, 1, 1, 1)), 'v')}
+         'blend2': ('scoped', '#f2a600', '-.', 'D'),
+         'blendall2': ('extended', '#ee7fac', (0, (5, 1, 1, 1, 1, 1)), 'v')}
 
 
 def font():
@@ -65,11 +65,11 @@ def top_legend(fig, handles, labels, ncol):
 
 def figure1():
     """Lost demand while the cluster fills; shared GPUs. Line: mean, band: range over seeds."""
-    fig, axs = plt.subplots(1, 2, figsize=(0.84 * COLUMN, 1.85), sharey=True)
+    fig, axs = plt.subplots(1, 2, figsize=(COLUMN, 2.0), sharey=True)
     panels = ((axs[0], mixed, ('default', 'blend2', 'blendall2', 'fgd', 'devcount'),
-               '(a) Mixed cluster: blend(2)\nloses less below 90% load'),
+               '(a) Mixed cluster: the scoped\nscore loses less below 90% load'),
               (axs[1], reserved, ('default', 'blend2', 'fgd', 'devcount'),
-               '(b) Reserved cluster: FGD\noverlaps devcount'))
+               '(b) Reserved cluster: the default\nloses most'))
     for ax, cluster, policies, title in panels:
         for p in policies:
             by_load = {}
@@ -83,9 +83,9 @@ def figure1():
         ax.set(title=title, xlabel='Arrived load (%)', xlim=(0, 100), ylim=(0, 13.5))
     axs[0].set_ylabel('Lost demand (points) ↓')
     name(axs[0], 30, 2.2, 'default', va='bottom')
-    name(axs[0], 93, 12.6, 'blend(2)', ha='right')
+    name(axs[0], 93, 12.6, 'scoped', ha='right')
     name(axs[1], 30, 3.0, 'default', va='bottom')
-    for ax, text in ((axs[0], 'blend+avoid(2),\nFGD, devcount'), (axs[1], 'blend(2),\nFGD, devcount')):
+    for ax, text in ((axs[0], 'extended,\nFGD, devcount'), (axs[1], 'scoped,\nFGD, devcount')):
         ax.annotate(text, xy=(98.5, 5.8), xytext=(90, 8.6), ha='right', va='center', fontsize=0.9 * SIZE,
                     fontweight='bold', linespacing=1.05,
                     arrowprops=dict(arrowstyle='-', color=GREY, lw=0.6, shrinkA=1, shrinkB=1))
@@ -98,7 +98,7 @@ def figure2():
     """Unallocated capacity of the full cluster by policy. Dots: seeds, open marker: mean."""
     fig, axs = plt.subplots(1, 2, figsize=(0.72 * TEXT, 1.9))
     panels = ((axs[0], 'shared', '(a) Shared devices: devcount and FGD\nbeat the default on both clusters'),
-              (axs[1], 'mig', '(b) MIG in name order: blend(2) beats the default\nonly on the reserved cluster'))
+              (axs[1], 'mig', '(b) MIG in name order: the scoped score beats\nthe default only on the reserved cluster'))
     for ax, devices, title in panels:
         ticks, names = [], []
         for start, cluster, cluster_name in ((0, mixed, 'mixed'), (6, reserved, 'reserved')):
@@ -111,8 +111,8 @@ def figure2():
                            label=f'{label} ({len(v)} runs)' if start == 0 else None)
                 ticks.append(i)
                 names.append(label)
-            ax.text(start + 2, 0.02, cluster_name, transform=ax.get_xaxis_transform(), ha='center', va='bottom',
-                    color=SOFT, fontsize=0.85 * SIZE)
+            ax.text(start + 2, 0.02, f'{cluster_name} cluster', transform=ax.get_xaxis_transform(), ha='center', va='bottom',
+                    color=SOFT, fontsize=SIZE)
         ax.set_xticks(ticks, names, rotation=40, ha='right', rotation_mode='anchor', fontweight='bold')
         ax.tick_params(axis='x', length=0, pad=2)
         ax.set_title(title)
@@ -129,8 +129,8 @@ def figure3():
     grid = lambda d, w: paired(mixed(d, f'blend{w}'), mixed(d, 'default'))
     series = (('shared devices', '#257de0', 'o', 1.0,
                {0.25: score('0.25'), 0.5: score('0.5'), 1: score('1'), 2: score('2'), 10: grid('shared', 10)}),
-              ('MIG', '#f47230', 's', 1.08, {w: grid('mig', w) for w in (1, 2, 10)}))
-    fig, ax = plt.subplots(figsize=(0.56 * COLUMN, 1.4))
+              ('MIG, name order', '#f47230', 's', 1.08, {w: grid('mig', w) for w in (1, 2, 10)}))
+    fig, ax = plt.subplots(figsize=(0.8 * COLUMN, 1.5))
     handles, labels = [], []
     for label, colour, marker, shift, points in series:
         x, y = [w * shift for w in points], list(points.values())
@@ -142,7 +142,7 @@ def figure3():
     ax.set_xscale('log')
     ax.set_xticks([0.25, 0.5, 1, 2, 10], ['¼', '½', '1', '2', '10'])
     ax.minorticks_off()
-    ax.set(xlim=(0.18, 60), xlabel='Device-score weight w (log scale)', ylabel='blend(w) − default ↓\n(points, 95 % CI)')
+    ax.set(xlim=(0.18, 250), xlabel='Device-score weight w (log scale)', ylabel='Scoped − default ↓\n(points, 95 % CI)')
     top_legend(fig, handles, labels, ncol=1)
     fig.tight_layout(rect=(0, 0, 1, 0.79))
     return fig

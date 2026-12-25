@@ -29,6 +29,7 @@ Where to find the main numbers:
 | §5, real scheduler | Capacity, real against simulated | +5.24 [+5.07, +5.40] |
 | §5, share of CPU-only tasks | CPU-only pods | +1.87 to +10.93 |
 | §5, departures | Tasks that do not fit are lost | −16.30, −10.58 |
+| §5, Table 2 | Tasks that do not fit are lost; Tasks that do not fit wait | lines for load 0.75 and 0.9 |
 | §5, queue | Tasks that do not fit wait | median wait 39.5 and 32.9 hours |
 | §6, Kubernetes versions | Other Kubernetes versions | 1,490 of 1,490 identical |
 
