@@ -1,6 +1,6 @@
 # Allocation quality in Kubernetes Dynamic Resource Allocation
 
-Code and data for the paper *A Device Score That Ignores CPU-Only Pods Strands GPUs When the Cluster Fills Without Departures* (Nurmukhammed Kalmamatov, under submission).
+Code and data for the paper *A Device Score That Ignores CPU-Only Pods Strands GPUs When the Cluster Fills Without Departures* (Nurmukhammed Kalmamatov, in preparation).
 
 Kubernetes Dynamic Resource Allocation (DRA) gives a pod the first GPUs that fit, and no default node score looks at GPU use. We replay the Alibaba GPU trace (1,213 nodes, 6,212 GPUs, 8,152 tasks) through the unmodified DRA allocator of Kubernetes v1.37.3 and measure how much GPU capacity this costs, and what a device-aware node score changes.
 
