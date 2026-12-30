@@ -14,5 +14,9 @@ preferred-citation:
     - family-names: Kalmamatov
       given-names: Nurmukhammed
       affiliation: "Salymbekov University"
-  year: 2027
-  notes: "In preparation"
+  year: 2026
+  doi: 10.5281/zenodo.25791280
+  url: "https://doi.org/10.5281/zenodo.25791280"
+  publisher:
+    name: Zenodo
+  notes: "Preprint"
