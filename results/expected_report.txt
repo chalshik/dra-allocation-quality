@@ -234,6 +234,89 @@ CPU-only pods
   ties of lex broken by packing: lexpack - lex: +2.15 [+1.79, +2.51]
   ties of lexall broken by packing: lexpackall - lexall: +0.04 [-0.14, +0.22]  (not resolved)
 
+CPU supply
+  CPU x 0.75: CPU requested at full load (% of the GPU nodes' CPU): 108.63
+  CPU x 0.75: unallocated under default (%): 17.99
+  CPU x 0.75: unallocated under blend2 (%): 29.00
+  CPU x 0.75: unallocated under blendall2 (%): 18.42
+  CPU x 0.75: unallocated under devcount (%): 17.26
+  CPU x 0.75: blend2 - default: +11.01 [+10.73, +11.29]
+  CPU x 0.75: blendall2 - default: +0.43 [+0.13, +0.72]
+  CPU x 0.75: default - devcount: +0.73 [+0.40, +1.06]
+  CPU x 0.75: idle GPUs, blend2 - default: +720.00 [+700.25, +739.75]
+  CPU x 0.75: idle GPUs on nodes short of CPU, blend2 - default: +720.00 [+700.25, +739.75]
+  CPU x 0.75: idle GPUs on nodes short of memory, blend2 - default: +4.60 [+2.38, +6.82]
+  CPU x 0.75: change of the gap blend2 - default: +5.74 [+5.20, +6.27]
+  CPU x 0.75: change of the gap, multi-GPU requests: +0.89 [+0.63, +1.15]
+  CPU x 0.75: change of the gap, smaller requests: +4.85 [+4.33, +5.37]
+  CPU x 0.9: CPU requested at full load (% of the GPU nodes' CPU): 90.53
+  CPU x 0.9: unallocated under default (%): 9.24
+  CPU x 0.9: unallocated under blend2 (%): 18.27
+  CPU x 0.9: unallocated under blendall2 (%): 8.92
+  CPU x 0.9: unallocated under devcount (%): 8.83
+  CPU x 0.9: blend2 - default: +9.03 [+8.71, +9.34]
+  CPU x 0.9: blendall2 - default: -0.32 [-0.56, -0.09]
+  CPU x 0.9: default - devcount: +0.41 [+0.06, +0.75]
+  CPU x 0.9: idle GPUs, blend2 - default: +543.80 [+521.97, +565.63]
+  CPU x 0.9: idle GPUs on nodes short of CPU, blend2 - default: +543.10 [+521.41, +564.79]
+  CPU x 0.9: idle GPUs on nodes short of memory, blend2 - default: +39.80 [+29.69, +49.91]
+  CPU x 0.9: change of the gap blend2 - default: +3.76 [+3.45, +4.06]
+  CPU x 0.9: change of the gap, multi-GPU requests: +0.48 [+0.27, +0.68]
+  CPU x 0.9: change of the gap, smaller requests: +3.28 [+2.99, +3.57]
+  CPU x 1: CPU requested at full load (% of the GPU nodes' CPU): 81.48
+  CPU x 1: unallocated under default (%): 7.23
+  CPU x 1: unallocated under blend2 (%): 12.50
+  CPU x 1: unallocated under blendall2 (%): 5.71
+  CPU x 1: unallocated under devcount (%): 5.75
+  CPU x 1: blend2 - default: +5.27 [+4.90, +5.64]
+  CPU x 1: blendall2 - default: -1.52 [-1.72, -1.33]
+  CPU x 1: default - devcount: +1.48 [+1.30, +1.66]
+  CPU x 1: idle GPUs, blend2 - default: +318.40 [+293.20, +343.60]
+  CPU x 1: idle GPUs on nodes short of CPU, blend2 - default: +316.00 [+290.99, +341.01]
+  CPU x 1: idle GPUs on nodes short of memory, blend2 - default: +82.80 [+74.18, +91.42]
+  CPU x 1.1: CPU requested at full load (% of the GPU nodes' CPU): 74.07
+  CPU x 1.1: unallocated under default (%): 6.31
+  CPU x 1.1: unallocated under blend2 (%): 9.08
+  CPU x 1.1: unallocated under blendall2 (%): 4.91
+  CPU x 1.1: unallocated under devcount (%): 4.95
+  CPU x 1.1: blend2 - default: +2.78 [+2.47, +3.08]
+  CPU x 1.1: blendall2 - default: -1.40 [-1.54, -1.26]
+  CPU x 1.1: default - devcount: +1.36 [+1.20, +1.52]
+  CPU x 1.1: idle GPUs, blend2 - default: +191.20 [+174.04, +208.36]
+  CPU x 1.1: idle GPUs on nodes short of CPU, blend2 - default: +181.30 [+164.95, +197.65]
+  CPU x 1.1: idle GPUs on nodes short of memory, blend2 - default: +79.40 [+71.04, +87.76]
+  CPU x 1.1: change of the gap blend2 - default: -2.50 [-2.73, -2.26]
+  CPU x 1.1: change of the gap, multi-GPU requests: -0.20 [-0.47, +0.06]  (not resolved)
+  CPU x 1.1: change of the gap, smaller requests: -2.30 [-2.68, -1.91]
+  CPU x 1.25: CPU requested at full load (% of the GPU nodes' CPU): 65.18
+  CPU x 1.25: unallocated under default (%): 5.68
+  CPU x 1.25: unallocated under blend2 (%): 6.75
+  CPU x 1.25: unallocated under blendall2 (%): 4.86
+  CPU x 1.25: unallocated under devcount (%): 4.80
+  CPU x 1.25: blend2 - default: +1.08 [+0.79, +1.36]
+  CPU x 1.25: blendall2 - default: -0.81 [-0.99, -0.64]
+  CPU x 1.25: default - devcount: +0.88 [+0.72, +1.03]
+  CPU x 1.25: idle GPUs, blend2 - default: +91.60 [+79.25, +103.95]
+  CPU x 1.25: idle GPUs on nodes short of CPU, blend2 - default: +54.10 [+45.34, +62.86]
+  CPU x 1.25: idle GPUs on nodes short of memory, blend2 - default: +81.20 [+70.55, +91.85]
+  CPU x 1.25: change of the gap blend2 - default: -4.20 [-4.50, -3.89]
+  CPU x 1.25: change of the gap, multi-GPU requests: -0.54 [-0.99, -0.09]
+  CPU x 1.25: change of the gap, smaller requests: -3.65 [-4.24, -3.06]
+  CPU x 1.5: CPU requested at full load (% of the GPU nodes' CPU): 54.32
+  CPU x 1.5: unallocated under default (%): 5.63
+  CPU x 1.5: unallocated under blend2 (%): 6.36
+  CPU x 1.5: unallocated under blendall2 (%): 4.78
+  CPU x 1.5: unallocated under devcount (%): 4.68
+  CPU x 1.5: blend2 - default: +0.72 [+0.45, +0.99]
+  CPU x 1.5: blendall2 - default: -0.85 [-0.97, -0.74]
+  CPU x 1.5: default - devcount: +0.95 [+0.80, +1.09]
+  CPU x 1.5: idle GPUs, blend2 - default: +80.10 [+68.48, +91.72]
+  CPU x 1.5: idle GPUs on nodes short of CPU, blend2 - default: +2.70 [+1.69, +3.71]
+  CPU x 1.5: idle GPUs on nodes short of memory, blend2 - default: +80.10 [+68.48, +91.72]
+  CPU x 1.5: change of the gap blend2 - default: -4.55 [-4.85, -4.25]
+  CPU x 1.5: change of the gap, multi-GPU requests: -0.57 [-1.00, -0.13]
+  CPU x 1.5: change of the gap, smaller requests: -3.98 [-4.57, -3.40]
+
 Other pod lists
   20 % of demand from multi-GPU tasks: default - devcount: +6.62 [+5.82, +7.42]
   30 % of demand from multi-GPU tasks: default - devcount: +11.74 [+10.83, +12.65]
@@ -631,6 +714,10 @@ Cells run twice
   cpu_only_placement:lexall = score_mechanism:lexall: yes
   queue:no_queue/default/load0.9 = high_load:mixed/shared/default/load0.9: yes
   first_loss:policies/shared/default = main_grid:policies/shared/default: yes
+  cpu_supply:default = cpu_only_placement:default: yes
+  cpu_supply:blend2 = cpu_only_placement:blend2: yes
+  cpu_supply:blendall2 = cpu_only_placement:blendall2: yes
+  cpu_supply:devcount = cpu_only_placement:devcount: yes
 
 Other Kubernetes versions
   Kubernetes 1.38.0-rc.0, model features: runs, identical: 1490, 1490

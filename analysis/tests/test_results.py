@@ -8,7 +8,7 @@ from analysis.data import RESULTS, ROOT, curves, runs
 from experiments.run import read_list, seed_range
 
 SIMULATED = ['main_grid', 'score_mechanism', 'departures', 'all_nodes_scored', 'pod_requests', 'high_load',
-             'device_models', 'cpu_only_share', 'duration_caps', 'cpu_only_placement', 'queue', 'first_loss']
+             'device_models', 'cpu_only_share', 'duration_caps', 'cpu_only_placement', 'queue', 'first_loss', 'cpu_supply']
 
 
 class ResultsTest(unittest.TestCase):

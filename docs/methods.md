@@ -8,6 +8,7 @@
 - **GPUs**: *whole*, *shared* (1,000 units per GPU) or *MIG* (partitions of an A100 40 GB).
 - **Filling cluster**: tasks arrive until their GPU demand equals the capacity. Nothing departs. A task that fits no node is lost.
 - **Departures**: Poisson arrivals with the durations of the trace, capped at the 99th percentile. The first half of the arrivals is warm-up. A task that fits no node is lost or, in the experiment `queue`, waits.
+- **CPU supply** (`cpu_supply`): the CPU of every GPU node is multiplied by 0.75 to 1.5; memory and GPUs are unchanged. In this experiment `/cpu0.75` in a name means node CPU × 0.75. In `score_mechanism` and `pod_requests`, `/cpu0.25` means the CPU requests of the CPU-only pods × 0.25.
 - **Nodes scored**: a sample, as in kube-scheduler, or every node.
 
 ## Node policies
@@ -28,7 +29,7 @@
 - **Unallocated capacity** (`unalloc_pct`): GPU capacity not allocated when the run ends, in %. One point is 62 GPUs.
 - **Lost demand** (curves): GPU demand of the lost tasks so far, in points of capacity.
 - **Lost GPU-time** (`failed_work_pct`): with departures, the GPU-time of the lost tasks in % of the GPU-time offered. A task counts with its full duration.
-- **Idle GPUs** (`idle_gpus`): GPUs with nothing allocated when the run ends. A node is *short of CPU* if it has less free CPU than the median GPU task requests (`idle_gpus_cpu_starved`).
+- **Idle GPUs** (`idle_gpus`): GPUs with nothing allocated when the run ends. A node is *short of CPU* if it has less free CPU than the median GPU task requests (`idle_gpus_cpu_starved`). *Short of memory* is defined the same way (`idle_gpus_mem_starved`).
 - **Waiting time** (`wait_*`): start minus arrival, in hours. A task still waiting at the end counts with its wait so far. The simulated queue retries tasks in order of arrival. kube-scheduler orders them by their last attempt, so its queue can behave differently.
 
 ## Statistics

@@ -38,6 +38,10 @@ REPEATED = [
     ('cpu_only_placement:lexall', 'score_mechanism:lexall'),
     ('queue:no_queue/default/load0.9', 'high_load:mixed/shared/default/load0.9'),
     ('first_loss:policies/shared/default', 'main_grid:policies/shared/default'),
+    ('cpu_supply:default', 'cpu_only_placement:default'),
+    ('cpu_supply:blend2', 'cpu_only_placement:blend2'),
+    ('cpu_supply:blendall2', 'cpu_only_placement:blendall2'),
+    ('cpu_supply:devcount', 'cpu_only_placement:devcount'),
 ]
 
 

@@ -3,7 +3,7 @@ from statistics import fmean, median
 
 from analysis.data import curves, rows, values
 from analysis.stats import differences, interval, mean, paired, paired_change, welch
-from analysis.trace import cpu_only
+from analysis.trace import cpu_demand, cpu_only
 
 GRID = 'main_grid:'
 LOST = ('lost_multi_pct', 'lost_single_pct', 'lost_share_pct')
@@ -251,6 +251,38 @@ def cpu_only_pods():
     return out
 
 
+SUPPLY = ('0.75', '0.9', '1', '1.1', '1.25', '1.5')  # node CPU, times the trace's
+
+
+def supply_cell(name, scale):
+    return f'cpu_supply:{name}' if scale == '1' else f'cpu_supply:{name}/cpu{scale}'
+
+
+def lost_split(scale):
+    """({seed: multi-GPU}, {seed: smaller}): lost demand at full load, blend2 - default."""
+    b, d = (curves(supply_cell(name, scale)) for name in ('blend2', 'default'))
+    return tuple({s: sum(b[s][-1][c] - d[s][-1][c] for c in columns) for s in b} for columns in (LOST[:1], LOST[1:]))
+
+
+def cpu_supply():
+    """Every node's CPU scaled, memory and GPUs unchanged. Shared GPUs, mixed cluster."""
+    out = {}
+    for k in SUPPLY:
+        c = lambda name: supply_cell(name, k)
+        out[f'CPU x {k}: CPU requested at full load (% of the GPU nodes\' CPU)'] = cpu_demand() / float(k)
+        for name in ('default', 'blend2', 'blendall2', 'devcount'):
+            out[f'CPU x {k}: unallocated under {name} (%)'] = mean(c(name))
+        for a, b in (('blend2', 'default'), ('blendall2', 'default'), ('default', 'devcount')):
+            out[f'CPU x {k}: {a} - {b}'] = paired(c(a), c(b))
+        for column, short in (('idle_gpus', ''), ('idle_gpus_cpu_starved', ' on nodes short of CPU'), ('idle_gpus_mem_starved', ' on nodes short of memory')):
+            out[f'CPU x {k}: idle GPUs{short}, blend2 - default'] = paired(c('blend2'), c('default'), column)
+        if k != '1':
+            out[f'CPU x {k}: change of the gap blend2 - default'] = paired_change(c('blend2'), c('default'), 'cpu_supply:blend2', 'cpu_supply:default')
+            for part, new, old in zip(('multi-GPU', 'smaller'), lost_split(k), lost_split('1')):
+                out[f'CPU x {k}: change of the gap, {part} requests'] = interval(new[s] - old[s] for s in new)
+    return out
+
+
 def pod_lists():
     p = lambda pods, name: f'{GRID}pod_lists/{pods}/{name}'
     out = {f'{k} % of demand from multi-GPU tasks: default - devcount':
@@ -276,4 +308,4 @@ def old_formula():
 SECTIONS = {'Device choice within a node': device_choice, 'Node choice': node_choice,
             'When demand is lost': when_demand_is_lost, 'The scoped and the extended score': scoped_score,
             'Tasks turned away': tasks_turned_away, 'Why the scoped score backfires': why,
-            'CPU-only pods': cpu_only_pods, 'Other pod lists': pod_lists, 'With the old formula': old_formula}
+            'CPU-only pods': cpu_only_pods, 'CPU supply': cpu_supply, 'Other pod lists': pod_lists, 'With the old formula': old_formula}

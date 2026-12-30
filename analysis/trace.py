@@ -40,6 +40,13 @@ def cpu_only(pod_list):
     return 100 * len(cores) / len(pods), len(cores), fmean(cores)
 
 
+def cpu_demand():
+    """CPU the arrived tasks are expected to request when their GPU demand equals the capacity, in % of the GPU nodes' CPU."""
+    nodes, pods = read('node_list_gpu_node'), read('pod_list_default')
+    per_gpu = sum(int(p['cpu_milli']) for p in pods) / sum(int(p['num_gpu']) * int(p['gpu_milli']) for p in pods)
+    return 100 * per_gpu * 1000 * sum(int(n['gpu']) for n in nodes) / sum(int(n['cpu_milli']) for n in nodes)
+
+
 def eight_gpu_share(quantile):
     """Share (%) of GPU-time that belongs to 8-GPU tasks when durations are capped at a quantile.
 

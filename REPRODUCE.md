@@ -28,11 +28,14 @@ Where to find the main numbers:
 | §5, weights | Why the scoped score backfires | +1.42, +2.05, +4.65, +5.27 |
 | §5, real scheduler | Capacity, real against simulated | +5.24 [+5.07, +5.40] |
 | §5, share of CPU-only tasks | CPU-only pods | +1.87 to +10.93 |
+| §5, CPU supply | CPU supply | +11.01 at CPU × 0.75, +1.08 at × 1.25 |
 | §5, departures | Tasks that do not fit are lost | −16.30, −10.58 |
-| §5, Table 2 | Tasks that do not fit are lost; Tasks that do not fit wait | lines for load 0.75 and 0.9 |
+| §5, table of runs with departures | Tasks that do not fit are lost; Tasks that do not fit wait | lines for load 0.75 and 0.9 |
 | §5, queue | Tasks that do not fit wait | median wait 39.5 and 32.9 hours |
 | §6, Kubernetes versions | Other Kubernetes versions | 1,490 of 1,490 identical |
 | §7, multi-GPU demand without CPU-only pods | When demand is lost | 5.15 against 4.31 |
+
+The CPU supply row belongs to the revised paper. Version 1 of the preprint on Zenodo (2026-12-30) does not contain it.
 
 ## 2. Rerun the simulator
 
@@ -51,7 +54,7 @@ python3 experiments/run.py score_mechanism --jobs 8 --compare
 | `high_load` | 280 | 18 min | departures, load 0.9 to 2.0 |
 | `duration_caps` | 260 | 15 min | cap on task durations |
 | `queue` | 100 | 7 min | lost tasks wait instead |
-| `all_nodes_scored`, `pod_requests`, `device_models`, `cpu_only_share`, `cpu_only_placement`, `first_loss` | 484 | 1 min each | see `experiments/*.txt` |
+| `all_nodes_scored`, `pod_requests`, `device_models`, `cpu_only_share`, `cpu_only_placement`, `first_loss`, `cpu_supply` | 724 | 1 min each | see `experiments/*.txt` |
 
 The first runs with the wrong formula (see `docs/methods.md`):
 

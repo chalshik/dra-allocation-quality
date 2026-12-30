@@ -19,6 +19,7 @@ Mean of 10 paired runs with 95 % intervals.
 ## Limits
 
 - The penalty appears only while a cluster fills without departures. With departures the scoped score was never worse than the default.
+- Its size depends on how much CPU the GPU nodes have. In simulation with shared GPUs it is 1.1 points with 25 % more CPU per node and 11.0 with 25 % less. Extending the score to CPU-only pods leaves less GPU capacity unallocated than the default, except with 25 % less CPU (0.43 points more), but turns away more tasks (144 more at the trace's CPU supply).
 - The scoped score is not part of Kubernetes. It models a design discussed in [kubernetes/enhancements#4970](https://github.com/kubernetes/enhancements/issues/4970).
 - We checked the simulator against a real kube-scheduler only for shared GPUs in a filling cluster. With every node scored, all 188,175 placements agreed with the simulator's scores. The results for MIG, whole GPUs and departures rest on the simulator.
 - All results come from one trace.

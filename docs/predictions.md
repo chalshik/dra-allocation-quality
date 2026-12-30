@@ -98,6 +98,19 @@ With these we also registered four analyses of results we had already read. We t
 | The first loss is caused by too few idle GPUs, or the causes are split | split: CPU or memory 7, GPUs 1, both 2 | yes |
 | The same for the first loss of a task that at least 100 nodes could hold | CPU or memory in 8 of 10 | **no** (no separate prediction) |
 
+## 2026-12-30: cpu_supply
+
+Every node's CPU is multiplied by 0.75 to 1.5; memory and GPUs stay as they are. This was not a blind test. A reviewer had given us the values at 0.75 and 1.25, and an early batch without common seeds (not included) had shown the pattern for more CPU. Earlier versions of the paper did not mention that batch.
+
+| Prediction | Outcome | Held |
+|---|---|---|
+| With 25 % more CPU the penalty falls by at least half, to between 0.6 and 1.5 | falls by 4.20 [3.89, 4.50] to +1.08 | yes |
+| With 25 % less CPU it grows, to between 10 and 12 | grows by 5.74 [5.20, 6.27] to +11.01 | yes |
+| (Rule for reading the row above, not a prediction) The growth is more than 8-GPU tasks that fit few nodes could add: above 2.4 points, or resolved for requests of one GPU or less | +5.74; +4.85 [4.33, 5.37] for the smaller requests | yes |
+| With 50 % more CPU a penalty of 0.3 to 0.7 remains | +0.72 [0.45, 0.99] | remains, but slightly larger |
+
+We had no prediction for the extended score. It beats the default from 0.9 times the CPU upwards and is worse at 0.75 times (+0.43 [0.13, 0.72]).
+
 ## Kubernetes versions
 
 Prediction each time: all 1,490 main_grid runs give identical results. It held for v1.38.0-rc.0 (2026-12-05, compared with the first runs), v1.37.3 with the allocator features of a default scheduler (2026-12-13 †), v1.37.4 (2026-12-17) and v1.38.0 with the features of a default scheduler (2026-12-17 †).
@@ -119,7 +132,7 @@ We fixed these in advance but wrote down no expected result.
 1. **The weight rule.** We had required a penalty of at least 2 points at every weight. The lowest weight failed in the first run of score_mechanism. We then replaced the rule by "resolved and positive", and main_grid was judged by the weaker rule, at weights 1, 2 and 10. The first rule dates from earlier the same day. A single run at weight ¼ then gave +0.75. A draft of the registration weakened the rule, but we restored it before the experiment.
 2. **Real against simulated.** The agreement test failed first. This test had itself replaced an older one (every real run within the simulated range ± 0.1) after we had seen a few early real runs. Looking for the reason, we found the wrong formula, fixed the simulator and judged the same real runs by the same rule again.
 3. **The mechanism.** We first wrote that CPU-only pods exhaust the CPU beneath the GPUs. CPU use on GPU nodes in fact fell. The paper now gives this path as a hypothesis with weak support: CPU-only pods hold 26 % of the allocated CPU on the nodes with stranded GPUs.
-4. **The scope of the claim.** The penalty is claimed only for clusters that fill without departures. It was extended to MIG after main_grid and to whole GPUs after device_models. For extended, the claim was limited to the trace's own share of CPU-only tasks.
+4. **The scope of the claim.** The penalty is claimed only for clusters that fill without departures. It was extended to MIG after main_grid and to whole GPUs after device_models. For extended, the claim was limited to the trace's own share of CPU-only tasks. After cpu_supply, the size of the penalty is stated together with the CPU supply of the nodes, and extended is no longer said to remove it with 25 % less CPU.
 5. **Scoped against extended with departures.** First claimed at every load, then only up to load 1.1, then not for the 99.9th-percentile cap. With a queue the difference disappears.
 6. **devcount against FGD.** "Within 0.35" became "within 0.3 on the mixed and 0.4 on the reserved cluster".
 7. **"Starved" became "delayed"** for 8-GPU tasks, after the queue experiment.

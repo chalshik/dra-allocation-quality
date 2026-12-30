@@ -1,0 +1,25 @@
+# seeds: 2-11
+default/cpu0.75      -scenario shared -node default -cpuscale 0.75
+devcount/cpu0.75     -scenario shared -node devcount -cpuscale 0.75
+blend2/cpu0.75       -scenario shared -node blend -w 2 -cpuscale 0.75
+blendall2/cpu0.75    -scenario shared -node blendall -w 2 -cpuscale 0.75
+default/cpu0.9       -scenario shared -node default -cpuscale 0.9
+devcount/cpu0.9      -scenario shared -node devcount -cpuscale 0.9
+blend2/cpu0.9        -scenario shared -node blend -w 2 -cpuscale 0.9
+blendall2/cpu0.9     -scenario shared -node blendall -w 2 -cpuscale 0.9
+default              -scenario shared -node default
+devcount             -scenario shared -node devcount
+blend2               -scenario shared -node blend -w 2
+blendall2            -scenario shared -node blendall -w 2
+default/cpu1.1       -scenario shared -node default -cpuscale 1.1
+devcount/cpu1.1      -scenario shared -node devcount -cpuscale 1.1
+blend2/cpu1.1        -scenario shared -node blend -w 2 -cpuscale 1.1
+blendall2/cpu1.1     -scenario shared -node blendall -w 2 -cpuscale 1.1
+default/cpu1.25      -scenario shared -node default -cpuscale 1.25
+devcount/cpu1.25     -scenario shared -node devcount -cpuscale 1.25
+blend2/cpu1.25       -scenario shared -node blend -w 2 -cpuscale 1.25
+blendall2/cpu1.25    -scenario shared -node blendall -w 2 -cpuscale 1.25
+default/cpu1.5       -scenario shared -node default -cpuscale 1.5
+devcount/cpu1.5      -scenario shared -node devcount -cpuscale 1.5
+blend2/cpu1.5        -scenario shared -node blend -w 2 -cpuscale 1.5
+blendall2/cpu1.5     -scenario shared -node blendall -w 2 -cpuscale 1.5
